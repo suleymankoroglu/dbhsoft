@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DBHSoft — X-Mobility FMCG Operasyon Platformu</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{
+  --brand:#1A5FBF;--brand-dark:#0E3F8A;--brand-teal:#0B7A63;--brand-teal-light:#0F9B7C;
+  --amber:#D97B1A;--coral:#993C1D;--surface:#0A1628;--surface2:#111E33;
+  --text-muted-light:rgba(255,255,255,.55);--radius:12px;--radius-sm:8px;
+  --transition:.2s ease;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:#1A1A2E;background:#fff;overflow-x:hidden}
+
+/* ── NAV ── */
+#mainNav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 0;transition:background .3s,box-shadow .3s}
+#mainNav.scrolled{background:rgba(10,22,40,.96);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.nav-logo{font-size:20px;font-weight:700;color:#fff;letter-spacing:-.5px;text-decoration:none}
+.nav-logo span{color:#3B9EFF}
+.nav-link-item{color:rgba(255,255,255,.75);text-decoration:none;font-size:14px;transition:color .2s}
+.nav-link-item:hover{color:#fff}
+.btn-nav-demo{background:var(--brand);color:#fff;border:none;padding:8px 18px;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;transition:background .2s}
+.btn-nav-demo:hover{background:var(--brand-dark)}
+
+/* ── HERO ── */
+#hero{min-height:100vh;background:var(--surface);position:relative;overflow:hidden;display:flex;align-items:center}
+.hero-noise{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.4}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px}
+.hero-glow{position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(27,95,191,.35) 0%,transparent 70%);top:-100px;right:-100px;pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:rgba(255,255,255,.6);letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+.eyebrow-dot{width:6px;height:6px;background:#3B9EFF;border-radius:50%}
+.hero-h1{font-size:clamp(36px,5vw,58px);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-1.5px;margin-bottom:24px}
+.hero-h1 .accent{color:#3B9EFF}
+.hero-sub{font-size:18px;color:rgba(255,255,255,.65);line-height:1.6;max-width:520px;margin-bottom:36px}
+.btn-primary-hero{background:var(--brand);color:#fff;border:none;padding:14px 28px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary-hero:hover{background:#2472D4;transform:translateY(-1px);box-shadow:0 8px 24px rgba(27,95,191,.4)}
+.btn-ghost-hero{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15);padding:14px 28px;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-ghost-hero:hover{background:rgba(255,255,255,.14)}
+.friction-line{font-size:12px;color:rgba(255,255,255,.35);margin-top:16px}
+.friction-line span{margin:0 8px}
+
+/* Dashboard Mockup */
+.dashboard-mockup{background:#0D1F3C;border-radius:14px;border:1px solid rgba(255,255,255,.1);overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05);transform:perspective(1200px) rotateY(-8deg) rotateX(3deg);transition:transform .4s}
+.dashboard-mockup:hover{transform:perspective(1200px) rotateY(-4deg) rotateX(1deg)}
+.dash-topbar{background:#07111F;padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.06)}
+.dash-dot{width:10px;height:10px;border-radius:50%}
+.dash-title{font-size:11px;color:rgba(255,255,255,.4);margin-left:8px;font-family:monospace}
+.dash-body{padding:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.dash-kpi{background:#0F1E35;border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:12px;position:relative;overflow:hidden}
+.dash-kpi-val{font-size:22px;font-weight:700;color:#fff;line-height:1}
+.dash-kpi-lbl{font-size:10px;color:rgba(255,255,255,.4);margin-top:4px}
+.dash-kpi-badge{position:absolute;top:10px;right:10px;font-size:9px;padding:2px 6px;border-radius:20px;font-weight:600}
+.badge-up{background:rgba(16,185,129,.15);color:#10B981}
+.badge-down{background:rgba(239,68,68,.15);color:#EF4444}
+.dash-map{background:#0F1E35;border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:12px;grid-column:span 3}
+.dash-map-title{font-size:10px;color:rgba(255,255,255,.4);margin-bottom:10px;font-weight:500}
+.dash-chart{display:flex;align-items:flex-end;gap:4px;height:60px}
+.dash-bar{background:linear-gradient(180deg,#3B9EFF 0%,rgba(59,158,255,.3) 100%);border-radius:3px 3px 0 0;flex:1;transition:height .5s}
+.dash-pins{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.dash-pin{display:flex;align-items:center;gap:4px;font-size:9px;color:rgba(255,255,255,.5)}
+.pin-dot{width:6px;height:6px;border-radius:50%}
+
+/* ── LOGO BAND ── */
+#logoBand{background:#F8F8F6;border-top:1px solid #EEEEED;border-bottom:1px solid #EEEEED;padding:36px 0}
+.logo-band-label{font-size:12px;color:#999;text-align:center;margin-bottom:28px;letter-spacing:.06em;text-transform:uppercase}
+.logos-grid{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
+.logo-item{opacity:.45;transition:opacity .2s;cursor:default;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#444;letter-spacing:-.3px}
+.logo-item:hover{opacity:1}
+.logo-icon{width:32px;height:32px}
+
+/* ── KPI BAND ── */
+#kpiBand{padding:80px 0;background:#fff}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.kpi-card{background:#fff;border:1px solid #E8E8E6;border-radius:var(--radius);padding:28px 24px;transition:box-shadow .2s;position:relative;overflow:hidden}
+.kpi-card:hover{box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.kpi-card.accent{border-top:3px solid var(--brand-teal)}
+.kpi-number{font-size:44px;font-weight:800;color:#1A1A2E;letter-spacing:-2px;line-height:1}
+.kpi-unit{font-size:20px;font-weight:800;color:var(--brand)}
+.kpi-label{font-size:14px;font-weight:600;color:#333;margin-top:8px}
+.kpi-sub{font-size:12px;color:#888;margin-top:4px;line-height:1.4}
+.compliance-tags{display:flex;gap:8px;justify-content:center;margin-top:40px;flex-wrap:wrap}
+.compliance-tag{background:#F0F4FA;color:#3B5EA6;font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;border:1px solid #D0DCF0}
+
+/* ── PROBLEMS ── */
+#problems{padding:96px 0;background:#FAF8F6}
+.section-eyebrow{font-size:12px;font-weight:600;color:var(--coral);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.section-h2{font-size:clamp(28px,4vw,42px);font-weight:800;color:#1A1A2E;line-height:1.2;letter-spacing:-1px}
+.section-sub{font-size:17px;color:#555;line-height:1.65;margin-top:16px;max-width:640px}
+.problem-card{background:#fff;border:1px solid #ECEAE6;border-radius:var(--radius);padding:24px;height:100%;transition:all .2s}
+.problem-card:hover{border-color:#DDD;box-shadow:0 4px 20px rgba(0,0,0,.07);transform:translateY(-2px)}
+.problem-icon{width:40px;height:40px;background:#FEF0EC;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.problem-title{font-size:15px;font-weight:700;color:#1A1A2E;margin-bottom:8px}
+.problem-desc{font-size:13px;color:#666;line-height:1.6}
+
+/* ── PLATFORM ── */
+#platform{padding:96px 0;background:#fff}
+.platform-badge{display:inline-flex;align-items:center;gap:6px;background:#E8F5F0;color:#0B7A63;font-size:12px;font-weight:700;padding:6px 14px;border-radius:20px;margin-bottom:20px}
+.differentiator{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid #F0F0EE}
+.differentiator:last-child{border-bottom:none}
+.diff-icon{width:44px;height:44px;background:#EEF4FF;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.diff-title{font-size:15px;font-weight:700;color:#1A1A2E;margin-bottom:4px}
+.diff-desc{font-size:13px;color:#666;line-height:1.55}
+.arch-diagram{background:#0A1628;border-radius:16px;padding:32px;position:relative;overflow:hidden;height:100%}
+.arch-center{background:#1A5FBF;border-radius:12px;padding:16px 24px;text-align:center;margin:0 auto 20px;max-width:200px}
+.arch-center-title{font-size:14px;font-weight:700;color:#fff}
+.arch-center-sub{font-size:10px;color:rgba(255,255,255,.6);margin-top:2px}
+.arch-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.arch-node{background:#111E33;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:8px 14px;font-size:11px;color:rgba(255,255,255,.7);font-weight:500}
+.arch-connector{text-align:center;color:rgba(255,255,255,.2);font-size:18px;margin:10px 0}
+.integration-logos{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.integ-badge{background:#F0F4FA;border:1px solid #D8E2F0;border-radius:6px;padding:6px 12px;font-size:11px;font-weight:700;color:#3B5EA6}
+
+/* ── OPERATIONS ── */
+#operations{padding:96px 0;background:#F8F8F6}
+.ops-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.op-card{background:#fff;border:1px solid #E8E8E6;border-radius:var(--radius);padding:24px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.op-card:hover{border-color:var(--brand);box-shadow:0 8px 32px rgba(27,95,191,.12);transform:translateY(-3px)}
+.op-card.wide{grid-column:span 3;display:flex;align-items:center;gap:32px;padding:28px 32px;background:linear-gradient(135deg,#0A1628 0%,#111E33 100%);border-color:#1A3055}
+.op-num{font-size:11px;font-weight:700;color:#CCC;margin-bottom:10px;letter-spacing:.06em}
+.op-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.op-title{font-size:15px;font-weight:700;color:#1A1A2E;margin-bottom:4px}
+.op-tagline{font-size:12px;color:var(--brand);font-style:italic;margin-bottom:10px}
+.op-tags{display:flex;gap:5px;flex-wrap:wrap}
+.op-tag{font-size:10px;background:#F0F4FA;color:#666;padding:3px 8px;border-radius:20px}
+.op-card.wide .op-title{color:#fff;font-size:17px}
+.op-card.wide .op-tagline{color:#3B9EFF}
+.op-card.wide .op-tags .op-tag{background:rgba(255,255,255,.08);color:rgba(255,255,255,.6)}
+.op-card.wide .op-num{color:rgba(255,255,255,.3)}
+.op-cta{display:none;position:absolute;bottom:16px;right:16px;font-size:12px;font-weight:600;color:var(--brand)}
+.op-card:hover .op-cta{display:block}
+.badge-popular{position:absolute;top:14px;right:14px;background:#EEF8F5;color:#0B7A63;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px}
+
+/* ── GLOBAL MAP ── */
+#globalMap{padding:96px 0;background:var(--brand-teal);position:relative;overflow:hidden}
+.map-glow{position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(255,255,255,.08) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%)}
+.global-h2{font-size:clamp(32px,5vw,52px);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-1.5px}
+.global-sub{font-size:16px;color:rgba(255,255,255,.7);margin-top:16px;line-height:1.6}
+.global-metrics{display:flex;flex-direction:column;gap:28px;margin-top:40px}
+.global-metric{border-left:3px solid rgba(255,255,255,.25);padding-left:20px}
+.gm-num{font-size:40px;font-weight:800;color:#fff;line-height:1;letter-spacing:-1px}
+.gm-lbl{font-size:13px;color:rgba(255,255,255,.6);margin-top:4px}
+.local-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:40px}
+.local-badge{background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);font-size:11px;font-weight:600;padding:6px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.15)}
+.world-map-container{position:relative}
+.world-svg{width:100%;opacity:.9}
+
+/* ── CASE STUDIES ── */
+#caseStudies{padding:96px 0;background:#FBF8F3}
+.case-card{background:#fff;border:1px solid #EDE8E0;border-radius:16px;padding:32px;height:100%}
+.case-logo-placeholder{display:flex;align-items:center;gap:8px;margin-bottom:24px}
+.case-logo-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.case-logo-name{font-size:14px;font-weight:700;color:#333}
+.case-logo-sector{font-size:11px;color:#888}
+.case-problem{font-size:13px;color:#666;line-height:1.6;padding:16px;background:#FAF8F5;border-radius:8px;margin-bottom:20px;border-left:3px solid #D97B1A}
+.kpi-row{display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.case-kpi{flex:1}
+.case-kpi-val{font-size:22px;font-weight:800;color:#D97B1A;letter-spacing:-1px}
+.case-kpi-lbl{font-size:11px;color:#888;margin-top:2px}
+.testimonial-block{background:#F8F8F6;border-radius:10px;padding:20px;margin-top:20px;position:relative}
+.testimonial-quote{font-size:13px;color:#444;line-height:1.65;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:10px;margin-top:14px}
+.author-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#1A5FBF,#0B7A63);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff}
+.author-name{font-size:13px;font-weight:600;color:#333}
+.author-title{font-size:11px;color:#888}
+
+/* ── DEMO CTA ── */
+#demoCta{padding:96px 0;background:#0F0E2E;position:relative;overflow:hidden}
+.cta-glow{position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(27,95,191,.3) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta-h2{font-size:clamp(28px,4vw,44px);font-weight:800;color:#fff;line-height:1.15;letter-spacing:-1px}
+.cta-sub{font-size:16px;color:rgba(255,255,255,.6);line-height:1.6;margin-top:16px}
+.demo-form-card{background:#fff;border-radius:16px;padding:32px;height:100%}
+.demo-form-card h4{font-size:18px;font-weight:700;color:#1A1A2E;margin-bottom:4px}
+.demo-form-card .form-lead{font-size:13px;color:#888;margin-bottom:24px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:12px;font-weight:600;color:#555;margin-bottom:6px}
+.form-control-custom{width:100%;padding:11px 14px;border:1px solid #E0E0DC;border-radius:8px;font-size:14px;color:#333;outline:none;transition:border .2s;background:#fff}
+.form-control-custom:focus{border-color:var(--brand)}
+.btn-submit{width:100%;background:var(--brand);color:#fff;border:none;padding:14px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;margin-top:4px}
+.btn-submit:hover{background:#2472D4;transform:translateY(-1px)}
+.friction-sm{font-size:11px;color:#999;text-align:center;margin-top:12px}
+.explore-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:32px;height:100%;display:flex;flex-direction:column}
+.explore-card h4{font-size:18px;font-weight:700;color:#fff;margin-bottom:8px}
+.explore-card p{font-size:14px;color:rgba(255,255,255,.6);line-height:1.6;flex:1}
+.btn-explore{background:#3B9EFF;color:#fff;border:none;padding:14px 24px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;width:100%;margin-top:24px}
+.btn-explore:hover{background:#5AB0FF;transform:translateY(-1px)}
+.explore-checks{list-style:none;padding:0;margin-top:16px}
+.explore-checks li{font-size:13px;color:rgba(255,255,255,.65);padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:8px}
+.check-icon{width:16px;height:16px;background:rgba(59,158,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.compliance-bar{display:flex;gap:16px;justify-content:center;margin-top:48px;flex-wrap:wrap}
+.comp-item{font-size:11px;color:rgba(255,255,255,.35);display:flex;align-items:center;gap:4px}
+.comp-dot{width:4px;height:4px;background:rgba(255,255,255,.2);border-radius:50%}
+
+/* ── FOOTER ── */
+footer{background:#07111F;padding:48px 0 32px;border-top:1px solid rgba(255,255,255,.06)}
+.footer-logo{font-size:18px;font-weight:800;color:#fff;letter-spacing:-.5px}
+.footer-logo span{color:#3B9EFF}
+.footer-desc{font-size:13px;color:rgba(255,255,255,.4);margin-top:8px;line-height:1.6}
+.footer-col-title{font-size:11px;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.footer-link{display:block;font-size:13px;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:10px;transition:color .2s}
+.footer-link:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);margin-top:48px;padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:12px;color:rgba(255,255,255,.25)}
+
+/* ── UTILITIES ── */
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.scroll-indicator{display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.3);font-size:11px;margin-top:48px}
+.scroll-arrow{animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media(max-width:991px){
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .ops-grid{grid-template-columns:1fr 1fr}
+  .op-card.wide{grid-column:span 2}
+  .dashboard-mockup{transform:none;margin-top:40px}
+}
+@media(max-width:767px){
+  .logos-grid{gap:24px}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .ops-grid{grid-template-columns:1fr}
+  .op-card.wide{grid-column:span 1;flex-direction:column}
+  .global-metrics{flex-direction:row;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="#" class="nav-logo">DBH<span>Soft</span></a>
+      <div class="d-none d-lg-flex align-items-center gap-4">
+        <a href="#platform" class="nav-link-item">Platform</a>
+        <a href="#operations" class="nav-link-item">Çözümler</a>
+        <a href="#caseStudies" class="nav-link-item">Başarı Hikayeleri</a>
+        <a href="#globalMap" class="nav-link-item">Global Varlık</a>
+      </div>
+      <button class="btn-nav-demo" onclick="document.getElementById('demoCta').scrollIntoView({behavior:'smooth'})">Demo İste</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="container py-5">
+    <div class="row align-items-center" style="min-height:90vh;padding-top:80px">
+      <div class="col-lg-6">
+        <div class="eyebrow fade-up">
+          <span class="eyebrow-dot"></span>
+          18 ülkede 200'den fazla FMCG şirketinin operasyon platformu
+        </div>
+        <h1 class="hero-h1 fade-up">
+          Satmayan raf.<br>
+          Görünmeyen saha.<br>
+          Geç gelen sipariş.<br>
+          <span class="accent">Hepsinin maliyeti var.</span>
+        </h1>
+        <p class="hero-sub fade-up">X-Mobility ile tüm FMCG operasyonunuzu tek platformdan görün, yönetin ve büyütün.</p>
+        <div class="d-flex flex-wrap gap-3 fade-up">
+          <button class="btn-primary-hero" onclick="document.getElementById('demoCta').scrollIntoView({behavior:'smooth'})">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Demo İste — 30 Dakika, Ücretsiz
+          </button>
+          <button class="btn-ghost-hero" onclick="document.getElementById('platform').scrollIntoView({behavior:'smooth'})">
+            Platformu Keşfet
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <p class="friction-line fade-up">
+          <span>Kredi kartı yok</span>·
+          <span>Yükümlülük yok</span>·
+          <span>24 saat içinde dönüş</span>
+        </p>
+        <div class="scroll-indicator fade-up">
+          <span>Aşağı kaydır</span>
+          <svg class="scroll-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="dashboard-mockup fade-up">
+          <div class="dash-topbar">
+            <div class="dash-dot" style="background:#FF5F57"></div>
+            <div class="dash-dot" style="background:#FFC030"></div>
+            <div class="dash-dot" style="background:#29CA42"></div>
+            <span class="dash-title">X-Mobility · FMCG Operations Platform</span>
+          </div>
+          <div class="dash-body">
+            <div class="dash-kpi">
+              <div class="dash-kpi-val" id="kpi1">94<span style="font-size:14px;color:#3B9EFF">%</span></div>
+              <div class="dash-kpi-lbl">Ziyaret Tamamlanma</div>
+              <span class="dash-kpi-badge badge-up">+27%</span>
+            </div>
+            <div class="dash-kpi">
+              <div class="dash-kpi-val" id="kpi2">1.2K</div>
+              <div class="dash-kpi-lbl">Aktif Saha Ekibi</div>
+              <span class="dash-kpi-badge badge-up">Canlı</span>
+            </div>
+            <div class="dash-kpi">
+              <div class="dash-kpi-val" id="kpi3" style="color:#10B981">₺8.4M</div>
+              <div class="dash-kpi-lbl">Yıllık Tasarruf</div>
+              <span class="dash-kpi-badge badge-up">↑</span>
+            </div>
+            <div class="dash-map">
+              <div class="dash-map-title">📊 Haftalık Saha Performansı — Son 7 Gün</div>
+              <div class="dash-chart" id="dashChart"></div>
+              <div class="dash-pins">
+                <div class="dash-pin"><div class="pin-dot" style="background:#3B9EFF"></div>İstanbul • 347 ziyaret</div>
+                <div class="dash-pin"><div class="pin-dot" style="background:#10B981"></div>Ankara • 212 ziyaret</div>
+                <div class="dash-pin"><div class="pin-dot" style="background:#F59E0B"></div>İzmir • 189 ziyaret</div>
+                <div class="dash-pin"><div class="pin-dot" style="background:#8B5CF6"></div>Bursa • 134 ziyaret</div>
+              </div>
+            </div>
+            <div class="dash-kpi" style="grid-column:span 3;background:#07111F;display:flex;gap:24px;align-items:center">
+              <div style="flex:1">
+                <div style="font-size:10px;color:rgba(255,255,255,.35);margin-bottom:8px;font-weight:600">GERÇEK ZAMANLI AKTİVİTE</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <span style="background:rgba(16,185,129,.1);color:#10B981;font-size:10px;padding:4px 10px;border-radius:20px">✓ Antalya · Sipariş alındı</span>
+                  <span style="background:rgba(59,158,255,.1);color:#3B9EFF;font-size:10px;padding:4px 10px;border-radius:20px">→ Konya · Rota güncellendi</span>
+                  <span style="background:rgba(245,158,11,.1);color:#F59E0B;font-size:10px;padding:4px 10px;border-radius:20px">⚠ Adana · OOS Alarm</span>
+                  <span style="background:rgba(139,92,246,.1);color:#8B5CF6;font-size:10px;padding:4px 10px;border-radius:20px">✓ Gaziantep · Teslim edildi</span>
+                </div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:10px;color:rgba(255,255,255,.3)">Uptime</div>
+                <div style="font-size:20px;font-weight:800;color:#10B981">%99.7</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO BAND -->
+<section id="logoBand">
+  <div class="container">
+    <div class="logo-band-label">Dünyanın önde gelen FMCG markalarının güvendiği platform</div>
+    <div class="logos-grid">
+      <div class="logo-item">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#F40009" opacity=".12"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="9" font-weight="800" fill="#F40009">COLA</text></svg>
+        Coca-Cola
+      </div>
+      <div class="logo-item">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#003087" opacity=".12"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="9" font-weight="800" fill="#003087">FMCG</text></svg>
+        Unilever
+      </div>
+      <div class="logo-item">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#D62300" opacity=".12"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="9" font-weight="800" fill="#D62300">NES</text></svg>
+        Nestlé
+      </div>
+      <div class="logo-item">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#005E9B" opacity=".12"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="9" font-weight="800" fill="#005E9B">PEP</text></svg>
+        PepsiCo
+      </div>
+      <div class="logo-item">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#F26522" opacity=".12"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="9" font-weight="800" fill="#F26522">P&G</text></svg>
+        P&G
+      </div>
+      <div class="logo-item">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#00A651" opacity=".12"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="9" font-weight="800" fill="#00A651">HNZ</text></svg>
+        Heinz
+      </div>
+      <div class="logo-item">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#8B1C10" opacity=".12"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="9" font-weight="800" fill="#8B1C10">ABI</text></svg>
+        AB InBev
+      </div>
+      <div class="logo-item">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#552E8A" opacity=".12"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="9" font-weight="800" fill="#552E8A">RKT</text></svg>
+        Reckitt
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KPI BAND -->
+<section id="kpiBand">
+  <div class="container">
+    <div class="kpi-grid">
+      <div class="kpi-card fade-up">
+        <div class="kpi-number"><span class="kpi-counter" data-target="200">0</span><span class="kpi-unit">+</span></div>
+        <div class="kpi-label">Aktif FMCG Müşterisi</div>
+        <div class="kpi-sub">Türkiye, MENA, CIS ve Afrika genelinde</div>
+      </div>
+      <div class="kpi-card fade-up">
+        <div class="kpi-number"><span class="kpi-counter" data-target="18">0</span></div>
+        <div class="kpi-label">Ülkede Kesintisiz Operasyon</div>
+        <div class="kpi-sub">Çok dilli, çok para birimli destek</div>
+      </div>
+      <div class="kpi-card fade-up">
+        <div class="kpi-number"><span class="kpi-counter" data-target="5">0</span><span class="kpi-unit">M+</span></div>
+        <div class="kpi-label">Günlük İşlem</div>
+        <div class="kpi-sub">Gerçek zamanlı, %99.7 uptime SLA</div>
+      </div>
+      <div class="kpi-card accent fade-up">
+        <div class="kpi-number"><span class="kpi-counter" data-target="4">0</span></div>
+        <div class="kpi-label">Hafta Ortalama Devreye Alım</div>
+        <div class="kpi-sub">ERP entegrasyonu + veri göçü dahil</div>
+      </div>
+    </div>
+    <div class="compliance-tags">
+      <span class="compliance-tag">🔒 ISO 27001</span>
+      <span class="compliance-tag">✓ SOC 2 Type II</span>
+      <span class="compliance-tag">🇪🇺 GDPR Uyumlu</span>
+      <span class="compliance-tag">🇹🇷 KVKK Uyumlu</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMS -->
+<section id="problems">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-8">
+        <div class="section-eyebrow fade-up">FMCG'nin Kronik Sorunları</div>
+        <h2 class="section-h2 fade-up">Operasyonunuz sizi değil,<br>siz operasyonunuzu mu yönetiyorsunuz?</h2>
+        <p class="section-sub fade-up">Her görünmeyen saha ziyareti, her gecikmeli rapor, her boş raf — bunların toplamı yıllık milyonlarca lira kayıp demektir.</p>
+      </div>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-4 fade-up">
+        <div class="problem-card h-100">
+          <div class="problem-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#993C1D" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          </div>
+          <div class="problem-title">Saha Körü</div>
+          <div class="problem-desc">Saha ekibinizin nerede olduğunu, ziyaretlerin tamamlanıp tamamlanmadığını gün sonunda öğreniyorsunuz. O güne ait kararlar çoktan geçmiş.</div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up">
+        <div class="problem-card h-100">
+          <div class="problem-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#993C1D" stroke-width="2"><path d="M9 20H5a2 2 0 01-2-2V6a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          </div>
+          <div class="problem-title">Distribütör Belirsizliği</div>
+          <div class="problem-desc">Kanal stoğu ve sekonder satış veriniz tahmine dayalı. Haftalık raporlar hatalı, iki haftalık gecikmeyle geliyor.</div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up">
+        <div class="problem-card h-100">
+          <div class="problem-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#993C1D" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div class="problem-title">Boş Raf, Sessiz Kayıp</div>
+          <div class="problem-desc">OOS ne zaman başladı? Hangi nokta, hangi SKU? Bunu sahadan öğrenene kadar rakibiniz o rafı dolduruyor.</div>
+        </div>
+      </div>
+      <div class="col-md-6 fade-up">
+        <div class="problem-card h-100">
+          <div class="problem-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#993C1D" stroke-width="2"><path d="M1 3h1l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17M17 13v4a2 2 0 01-2 2H9m10-5a2 2 0 11-4 0 2 2 0 014 0zM7 17a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <div class="problem-title">Teslimat Karanlığı</div>
+          <div class="problem-desc">Araç yolda mı, teslim etti mi, imza alındı mı? Bu soruların cevabı hâlâ telefon görüşmesinde aranıyor.</div>
+        </div>
+      </div>
+      <div class="col-md-6 fade-up">
+        <div class="problem-card h-100">
+          <div class="problem-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#993C1D" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="problem-title">Kampanya Bütçesi Görünmez Oldu</div>
+          <div class="problem-desc">Promosyon harcamanızın ne kadarı gerçek satışa dönüştü? Cevabı kampanya bittikten iki ay sonra çıkıyorsa, kör harcamışsınız demektir.</div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5 fade-up">
+      <button class="btn-ghost-hero" style="background:transparent;border-color:#DDD;color:#333" onclick="document.getElementById('platform').scrollIntoView({behavior:'smooth'})">
+        Bu sorunları nasıl çözüyoruz?
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM -->
+<section id="platform">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="platform-badge fade-up">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          ⚡ Ortalama devreye alım: 4 hafta
+        </span>
+        <h2 class="section-h2 fade-up">FMCG için inşa edildi.<br>ERP'nize bağlanır.<br>4 haftada canlıya geçer.</h2>
+        <p class="section-sub fade-up">Genel amaçlı CRM veya ERP eklentileri FMCG'nin karmaşıklığını taşımaz. X-Mobility yalnızca FMCG için tasarlandı.</p>
+        <div class="mt-4">
+          <div class="differentiator fade-up">
+            <div class="diff-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A5FBF" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+            </div>
+            <div>
+              <div class="diff-title">FMCG-Native Veri Modeli</div>
+              <div class="diff-desc">SKU, rota, ziyaret, raf, kanal — bunlar platformun çekirdeğinde. Sonradan eklenmemiş, başından inşa edilmiş.</div>
+            </div>
+          </div>
+          <div class="differentiator fade-up">
+            <div class="diff-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A5FBF" stroke-width="2"><path d="M12 22a7 7 0 007-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 007 7z"/></svg>
+            </div>
+            <div>
+              <div class="diff-title">Offline-First Mobil</div>
+              <div class="diff-desc">Saha ekibi bağlantısız ortamda çalışır. Sinyal geldiğinde otomatik senkronize olur. Hiçbir veri kaybolmaz.</div>
+            </div>
+          </div>
+          <div class="differentiator fade-up">
+            <div class="diff-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A5FBF" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            </div>
+            <div>
+              <div class="diff-title">250+ Hazır Entegrasyon</div>
+              <div class="diff-desc">SAP, Oracle, Microsoft Dynamics ve tüm yaygın ERP sistemleri. Mevcut altyapınızla çalışır.</div>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-4 fade-up">
+          <button class="btn-primary-hero" onclick="document.getElementById('demoCta').scrollIntoView({behavior:'smooth'})">Platformu Tanıyın →</button>
+          <button class="btn-ghost-hero" style="background:transparent;border-color:#DDD;color:#333;padding:12px 20px">Teknik Döküman İndir</button>
+        </div>
+      </div>
+      <div class="col-lg-6 fade-up">
+        <div class="arch-diagram">
+          <div style="text-align:center;margin-bottom:20px">
+            <div style="font-size:11px;color:rgba(255,255,255,.35);margin-bottom:16px;letter-spacing:.08em;text-transform:uppercase">Giriş Katmanı</div>
+            <div class="arch-row">
+              <div class="arch-node">📱 Mobil App</div>
+              <div class="arch-node">🌐 Web Portal</div>
+              <div class="arch-node">📡 IoT / RFID</div>
+              <div class="arch-node">🔌 3. Taraf API</div>
+            </div>
+          </div>
+          <div class="arch-connector">
+            <svg width="2" height="24" viewBox="0 0 2 24"><line x1="1" y1="0" x2="1" y2="24" stroke="rgba(255,255,255,.15)" stroke-width="1" stroke-dasharray="4 4"/></svg>
+          </div>
+          <div class="arch-center">
+            <div class="arch-center-title">X-Mobility Core</div>
+            <div class="arch-center-sub">FMCG Operasyon Platformu</div>
+          </div>
+          <div class="arch-connector">
+            <svg width="2" height="24" viewBox="0 0 2 24"><line x1="1" y1="0" x2="1" y2="24" stroke="rgba(255,255,255,.15)" stroke-width="1" stroke-dasharray="4 4"/></svg>
+          </div>
+          <div style="text-align:center;margin-bottom:20px">
+            <div class="arch-row">
+              <div class="arch-node">📊 Dashboard</div>
+              <div class="arch-node">🔗 ERP Sync</div>
+              <div class="arch-node">📈 Analitik</div>
+              <div class="arch-node">📋 Raporlama</div>
+            </div>
+            <div style="font-size:11px;color:rgba(255,255,255,.35);margin-top:16px;letter-spacing:.08em;text-transform:uppercase">Çıkış Katmanı</div>
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:16px">
+            <div style="font-size:10px;color:rgba(255,255,255,.3);margin-bottom:10px;letter-spacing:.06em;text-transform:uppercase">Desteklenen ERP Sistemleri</div>
+            <div class="integration-logos">
+              <span class="integ-badge">SAP</span>
+              <span class="integ-badge">Oracle</span>
+              <span class="integ-badge">MS Dynamics</span>
+              <span class="integ-badge">Logo</span>
+              <span class="integ-badge">Netsis</span>
+              <span class="integ-badge">+245 daha</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPERATIONS -->
+<section id="operations">
+  <div class="container">
+    <div class="row justify-content-center text-center mb-2">
+      <div class="col-lg-7">
+        <div class="section-eyebrow fade-up" style="color:#534AB7;justify-content:center;display:flex">Değer Zincirinizin Her Halkası İçin</div>
+        <h2 class="section-h2 fade-up">Hangi operasyonunuzu dönüştürmek istiyorsunuz?</h2>
+        <p class="section-sub fade-up" style="margin:12px auto 0">Tek bir modülle başlayın. İhtiyaç duydukça genişletin. Tüm modüller aynı platformda, aynı veriyle çalışır.</p>
+      </div>
+    </div>
+    <div class="ops-grid">
+      <div class="op-card fade-up" style="position:relative">
+        <span class="badge-popular">⭐ En çok tercih</span>
+        <div class="op-num">01</div>
+        <div class="op-icon" style="background:#EEF4FF">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A5FBF" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="op-title">Saha Satış Operasyonları</div>
+        <div class="op-tagline">"Sahanızı görün, satışınızı yönetin."</div>
+        <div class="op-tags">
+          <span class="op-tag">Rota planı</span><span class="op-tag">GPS doğrulama</span><span class="op-tag">Anlık sipariş</span>
+        </div>
+        <div class="op-cta">Detaylı İncele →</div>
+      </div>
+      <div class="op-card fade-up">
+        <div class="op-num">02</div>
+        <div class="op-icon" style="background:#F0FDF4">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A63" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="op-title">Distribütör Operasyonları</div>
+        <div class="op-tagline">"Kanalınızı kontrol altına alın."</div>
+        <div class="op-tags">
+          <span class="op-tag">Sekonder satış</span><span class="op-tag">DMS</span><span class="op-tag">Prim yönetimi</span>
+        </div>
+        <div class="op-cta">Detaylı İncele →</div>
+      </div>
+      <div class="op-card fade-up">
+        <div class="op-num">03</div>
+        <div class="op-icon" style="background:#FFF7ED">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97B1A" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8zM1 16h15M7 19a2 2 0 004 0M17 19a2 2 0 004 0"/></svg>
+        </div>
+        <div class="op-title">Dağıtım Operasyonları</div>
+        <div class="op-tagline">"Her teslimat, tam zamanında."</div>
+        <div class="op-tags">
+          <span class="op-tag">Rota optimizasyon</span><span class="op-tag">ePOD</span><span class="op-tag">İade yönetimi</span>
+        </div>
+        <div class="op-cta">Detaylı İncele →</div>
+      </div>
+      <div class="op-card fade-up">
+        <div class="op-num">04</div>
+        <div class="op-icon" style="background:#FEF2F2">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#993C1D" stroke-width="2"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4zM8 2v16M16 6v16"/></svg>
+        </div>
+        <div class="op-title">Raf ve Merchandising</div>
+        <div class="op-tagline">"Raf boşsa, satış da yoktur."</div>
+        <div class="op-tags">
+          <span class="op-tag">AI raf denetimi</span><span class="op-tag">OOS alarm</span><span class="op-tag">Planogram</span>
+        </div>
+        <div class="op-cta">Detaylı İncele →</div>
+      </div>
+      <div class="op-card fade-up">
+        <div class="op-num">05</div>
+        <div class="op-icon" style="background:#F5F3FF">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+        </div>
+        <div class="op-title">B2B Ticaret Operasyonları</div>
+        <div class="op-tagline">"Siparişi alın, anında işleyin."</div>
+        <div class="op-tags">
+          <span class="op-tag">Self-servis portal</span><span class="op-tag">e-Fatura</span>
+        </div>
+        <div class="op-cta">Detaylı İncele →</div>
+      </div>
+      <div class="op-card fade-up">
+        <div class="op-num">06</div>
+        <div class="op-icon" style="background:#FFFBEB">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97B1A" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>
+        </div>
+        <div class="op-title">Ticari Pazarlama</div>
+        <div class="op-tagline">"Promosyon yaydı mı? Kanıtlayın."</div>
+        <div class="op-tags">
+          <span class="op-tag">Kampanya takibi</span><span class="op-tag">ROI ölçümü</span>
+        </div>
+        <div class="op-cta">Detaylı İncele →</div>
+      </div>
+      <div class="op-card wide fade-up">
+        <div class="op-icon" style="background:rgba(59,158,255,.15)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B9EFF" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div style="flex:1">
+          <div class="op-num">07</div>
+          <div class="op-title">Analitik ve Karar Destek</div>
+          <div class="op-tagline">"Veriyi görün, kararı anında verin."</div>
+          <div class="op-tags mt-2">
+            <span class="op-tag">Birleşik FMCG Dashboard</span><span class="op-tag">KPI takibi</span><span class="op-tag">Anomali tespiti</span><span class="op-tag">Yönetici özet raporu</span>
+          </div>
+        </div>
+        <div class="op-cta" style="position:static;display:block;color:#3B9EFF;font-size:13px;white-space:nowrap">Detaylı İncele →</div>
+      </div>
+    </div>
+    <div class="text-center mt-5 fade-up">
+      <button class="btn-ghost-hero" style="background:transparent;border-color:#DDD;color:#333">Tüm Çözümleri Gör →</button>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL MAP -->
+<section id="globalMap">
+  <div class="map-glow"></div>
+  <div class="container" style="position:relative;z-index:2">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-4">
+        <div class="section-eyebrow fade-up" style="color:rgba(255,255,255,.5)">Küresel Ölçekte, Yerel Uzmanlıkla</div>
+        <h2 class="global-h2 fade-up">18 ülke.<br>5 milyon işlem.<br>Her gün.</h2>
+        <p class="global-sub fade-up">Türkiye'den Orta Asya'ya, Körfez'den Afrika'ya — farklı mevzuatlar, farklı para birimleri, farklı diller. DBHSoft hepsinde çalışır.</p>
+        <div class="global-metrics">
+          <div class="global-metric fade-up">
+            <div class="gm-num"><span class="gm-counter" data-target="200">0</span>+</div>
+            <div class="gm-lbl">Aktif müşteri</div>
+          </div>
+          <div class="global-metric fade-up">
+            <div class="gm-num"><span class="gm-counter" data-target="50000">0</span>+</div>
+            <div class="gm-lbl">Aktif saha kullanıcısı</div>
+          </div>
+          <div class="global-metric fade-up">
+            <div class="gm-num"><span class="gm-counter" data-target="12">0</span></div>
+            <div class="gm-lbl">Dil desteği</div>
+          </div>
+        </div>
+        <div class="local-badges mt-4 fade-up">
+          <span class="local-badge">🏢 Yerel veri merkezi</span>
+          <span class="local-badge">💱 Çok para birimi</span>
+          <span class="local-badge">🕐 7/24 teknik destek</span>
+        </div>
+        <button class="btn-ghost-hero mt-4 fade-up" style="font-size:13px;padding:10px 20px">Ülkenizde hizmet veriyoruz →</button>
+      </div>
+      <div class="col-lg-8 fade-up">
+        <div class="world-map-container">
+          <svg viewBox="0 0 800 420" class="world-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="pingGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#3B9EFF" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#3B9EFF" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <!-- Continents simplified -->
+            <!-- Europe -->
+            <path d="M370 80 Q380 75 400 78 Q420 80 430 85 Q425 95 415 100 Q405 110 390 108 Q375 105 368 95 Z" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+            <!-- Asia -->
+            <path d="M430 75 Q480 65 540 70 Q590 75 630 80 Q650 90 640 110 Q620 125 580 130 Q540 132 500 128 Q460 120 440 105 Q430 95 430 75Z" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+            <!-- Africa -->
+            <path d="M370 120 Q390 115 405 120 Q415 130 418 150 Q415 175 400 190 Q385 195 375 185 Q365 170 365 150 Q365 130 370 120Z" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+            <!-- Middle East -->
+            <path d="M430 105 Q450 100 465 108 Q470 120 460 130 Q445 135 432 128 Q425 118 430 105Z" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+            <!-- North America -->
+            <path d="M120 80 Q170 70 200 75 Q220 82 225 100 Q215 115 195 120 Q165 122 140 115 Q118 105 120 80Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+            <!-- South America -->
+            <path d="M195 155 Q215 148 225 158 Q228 175 220 200 Q210 215 198 210 Q185 200 185 180 Q185 162 195 155Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+            <!-- Grid lines -->
+            <line x1="0" y1="210" x2="800" y2="210" stroke="rgba(255,255,255,0.06)" stroke-width="0.5"/>
+            <line x1="400" y1="0" x2="400" y2="420" stroke="rgba(255,255,255,0.06)" stroke-width="0.5"/>
+
+            <!-- Active country pins: TR, SA, AE, KZ, EG, NG, AZ, GE, MA, TN, UZ, PK, QA, KW, BH, OM, UA, MD -->
+            <!-- Turkey -->
+            <circle cx="430" cy="90" r="12" fill="url(#pingGlow)"/>
+            <circle cx="430" cy="90" r="5" fill="#3B9EFF" opacity="0.9"/>
+            <circle cx="430" cy="90" r="3" fill="#fff"/>
+            <text x="430" y="77" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.7)" font-family="system-ui">TR</text>
+
+            <!-- Saudi Arabia -->
+            <circle cx="455" cy="115" r="10" fill="url(#pingGlow)"/>
+            <circle cx="455" cy="115" r="4" fill="#3B9EFF" opacity="0.8"/>
+            <circle cx="455" cy="115" r="2.5" fill="#fff"/>
+            <text x="455" y="126" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.6)" font-family="system-ui">SA</text>
+
+            <!-- UAE -->
+            <circle cx="472" cy="112" r="8" fill="url(#pingGlow)"/>
+            <circle cx="472" cy="112" r="3.5" fill="#10B981" opacity="0.8"/>
+            <circle cx="472" cy="112" r="2" fill="#fff"/>
+
+            <!-- Kazakhstan -->
+            <circle cx="500" cy="80" r="9" fill="url(#pingGlow)"/>
+            <circle cx="500" cy="80" r="4" fill="#3B9EFF" opacity="0.7"/>
+            <circle cx="500" cy="80" r="2.5" fill="#fff"/>
+            <text x="500" y="70" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.6)" font-family="system-ui">KZ</text>
+
+            <!-- Egypt -->
+            <circle cx="415" cy="118" r="8" fill="url(#pingGlow)"/>
+            <circle cx="415" cy="118" r="3.5" fill="#3B9EFF" opacity="0.75"/>
+            <circle cx="415" cy="118" r="2" fill="#fff"/>
+
+            <!-- Nigeria -->
+            <circle cx="380" cy="155" r="8" fill="url(#pingGlow)"/>
+            <circle cx="380" cy="155" r="3.5" fill="#F59E0B" opacity="0.8"/>
+            <circle cx="380" cy="155" r="2" fill="#fff"/>
+
+            <!-- Morocco -->
+            <circle cx="358" cy="108" r="7" fill="url(#pingGlow)"/>
+            <circle cx="358" cy="108" r="3" fill="#3B9EFF" opacity="0.7"/>
+            <circle cx="358" cy="108" r="2" fill="#fff"/>
+
+            <!-- Pakistan -->
+            <circle cx="513" cy="98" r="8" fill="url(#pingGlow)"/>
+            <circle cx="513" cy="98" r="3.5" fill="#10B981" opacity="0.7"/>
+            <circle cx="513" cy="98" r="2" fill="#fff"/>
+
+            <!-- Azerbaijan -->
+            <circle cx="452" cy="83" r="7" fill="url(#pingGlow)"/>
+            <circle cx="452" cy="83" r="3" fill="#3B9EFF" opacity="0.8"/>
+            <circle cx="452" cy="83" r="2" fill="#fff"/>
+
+            <!-- Ukraine -->
+            <circle cx="413" cy="78" r="7" fill="url(#pingGlow)"/>
+            <circle cx="413" cy="78" r="3" fill="#F59E0B" opacity="0.7"/>
+            <circle cx="413" cy="78" r="2" fill="#fff"/>
+
+            <!-- Uzbekistan -->
+            <circle cx="488" cy="86" r="7" fill="url(#pingGlow)"/>
+            <circle cx="488" cy="86" r="3" fill="#3B9EFF" opacity="0.7"/>
+            <circle cx="488" cy="86" r="2" fill="#fff"/>
+
+            <!-- Qatar -->
+            <circle cx="462" cy="118" r="6" fill="url(#pingGlow)"/>
+            <circle cx="462" cy="118" r="2.5" fill="#10B981" opacity="0.7"/>
+            <circle cx="462" cy="118" r="1.5" fill="#fff"/>
+
+            <!-- Tunisia -->
+            <circle cx="368" cy="105" r="6" fill="url(#pingGlow)"/>
+            <circle cx="368" cy="105" r="2.5" fill="#3B9EFF" opacity="0.7"/>
+            <circle cx="368" cy="105" r="1.5" fill="#fff"/>
+
+            <!-- Georgia -->
+            <circle cx="445" cy="80" r="6" fill="url(#pingGlow)"/>
+            <circle cx="445" cy="80" r="2.5" fill="#10B981" opacity="0.7"/>
+            <circle cx="445" cy="80" r="1.5" fill="#fff"/>
+
+            <!-- Kuwait -->
+            <circle cx="460" cy="107" r="6" fill="url(#pingGlow)"/>
+            <circle cx="460" cy="107" r="2.5" fill="#3B9EFF" opacity="0.65"/>
+            <circle cx="460" cy="107" r="1.5" fill="#fff"/>
+
+            <!-- Oman -->
+            <circle cx="475" cy="122" r="6" fill="url(#pingGlow)"/>
+            <circle cx="475" cy="122" r="2.5" fill="#3B9EFF" opacity="0.65"/>
+            <circle cx="475" cy="122" r="1.5" fill="#fff"/>
+
+            <!-- Bahrain -->
+            <circle cx="466" cy="114" r="5" fill="url(#pingGlow)"/>
+            <circle cx="466" cy="114" r="2" fill="#10B981" opacity="0.65"/>
+            <circle cx="466" cy="114" r="1.5" fill="#fff"/>
+
+            <!-- Moldova -->
+            <circle cx="408" cy="80" r="5" fill="url(#pingGlow)"/>
+            <circle cx="408" cy="80" r="2" fill="#3B9EFF" opacity="0.65"/>
+            <circle cx="408" cy="80" r="1.5" fill="#fff"/>
+
+            <!-- Legend -->
+            <circle cx="50" cy="370" r="4" fill="#3B9EFF"/>
+            <text x="60" y="374" font-size="10" fill="rgba(255,255,255,0.5)" font-family="system-ui">Aktif bölge</text>
+            <circle cx="150" cy="370" r="4" fill="#10B981"/>
+            <text x="160" y="374" font-size="10" fill="rgba(255,255,255,0.5)" font-family="system-ui">Hızlı büyüyen pazar</text>
+            <circle cx="290" cy="370" r="4" fill="#F59E0B"/>
+            <text x="300" y="374" font-size="10" fill="rgba(255,255,255,0.5)" font-family="system-ui">Yeni pazara giriş</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="caseStudies">
+  <div class="container">
+    <div class="row justify-content-center text-center mb-5">
+      <div class="col-lg-7">
+        <div class="section-eyebrow fade-up" style="color:#D97B1A;justify-content:center;display:flex">Gerçek Operasyonlar, Ölçülebilir Sonuçlar</div>
+        <h2 class="section-h2 fade-up">Sözümüze değil,<br>müşterilerimizin sonuçlarına bakın.</h2>
+      </div>
+    </div>
+    <div class="row g-4 mb-4">
+      <div class="col-lg-6 fade-up">
+        <div class="case-card h-100">
+          <div class="case-logo-placeholder">
+            <div class="case-logo-icon" style="background:#FEF3F3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#F40009" opacity=".2"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="8" font-weight="800" fill="#F40009">FC</text></svg>
+            </div>
+            <div>
+              <div class="case-logo-name">Önde Gelen İçecek FMCG Şirketi</div>
+              <div class="case-logo-sector">İçecek · Türkiye · 1.200 saha personeli</div>
+            </div>
+          </div>
+          <div class="case-problem">
+            <strong>Problem:</strong> 1.200 kişilik saha ekibinin ziyaret verisi günler sonra merkeze ulaşıyordu. Gerçek zamanlı karar almak imkânsızdı.
+          </div>
+          <div class="kpi-row">
+            <div class="case-kpi">
+              <div class="case-kpi-val">%67→%94</div>
+              <div class="case-kpi-lbl">Ziyaret tamamlanma</div>
+            </div>
+            <div class="case-kpi">
+              <div class="case-kpi-val">−%62</div>
+              <div class="case-kpi-lbl">Sipariş işlem süresi</div>
+            </div>
+            <div class="case-kpi">
+              <div class="case-kpi-val">₺8.4M</div>
+              <div class="case-kpi-lbl">Yıllık tasarruf</div>
+            </div>
+          </div>
+          <div class="testimonial-block">
+            <div class="testimonial-quote">"DBHSoft devreye girdikten sonra saha ziyaret tamamlanma oranımız %94'e çıktı. Artık neyin işe yaradığını, neyin yaramadığını gerçek zamanlı görüyoruz."</div>
+            <div class="testimonial-author">
+              <div class="author-avatar">AK</div>
+              <div>
+                <div class="author-name">Ahmet K.</div>
+                <div class="author-title">Ticari Direktör</div>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex gap-2 mt-3">
+            <button class="btn-ghost-hero" style="background:transparent;border-color:#DDD;color:#333;padding:8px 16px;font-size:13px">Vakayı İncele →</button>
+            <button class="btn-ghost-hero" style="background:transparent;border-color:#DDD;color:#666;padding:8px 16px;font-size:13px">PDF İndir</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 fade-up">
+        <div class="case-card h-100">
+          <div class="case-logo-placeholder">
+            <div class="case-logo-icon" style="background:#F0FDF4">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#0B7A63" opacity=".2"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="8" font-weight="800" fill="#0B7A63">RD</text></svg>
+            </div>
+            <div>
+              <div class="case-logo-name">Bölgesel Distribütör Ağı</div>
+              <div class="case-logo-sector">FMCG Dağıtım · 3 Ülke · 47 distribütör</div>
+            </div>
+          </div>
+          <div class="case-problem">
+            <strong>Problem:</strong> 47 distribütörden gelen stok verisi tutarsız, 2 haftalık gecikmeyle raporlanıyordu. Kanal kararları tahmine dayalıydı.
+          </div>
+          <div class="kpi-row">
+            <div class="case-kpi">
+              <div class="case-kpi-val">%91</div>
+              <div class="case-kpi-lbl">Stok doğruluk oranı</div>
+            </div>
+            <div class="case-kpi">
+              <div class="case-kpi-val">0 gün</div>
+              <div class="case-kpi-lbl">Veri gecikmesi</div>
+            </div>
+            <div class="case-kpi">
+              <div class="case-kpi-val">+%23</div>
+              <div class="case-kpi-lbl">Kanal büyümesi</div>
+            </div>
+          </div>
+          <div class="testimonial-block">
+            <div class="testimonial-quote">"Artık distribütörlerimizin stoğunu saniye saniye görüyoruz. Kanal yönetimindeki belirsizlik tamamen ortadan kalktı. 3 ülkede tek dashboard."</div>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background:linear-gradient(135deg,#0B7A63,#1A5FBF)">SY</div>
+              <div>
+                <div class="author-name">Serkan Y.</div>
+                <div class="author-title">COO · Bölgesel Operasyon</div>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex gap-2 mt-3">
+            <button class="btn-ghost-hero" style="background:transparent;border-color:#DDD;color:#333;padding:8px 16px;font-size:13px">Vakayı İncele →</button>
+            <button class="btn-ghost-hero" style="background:transparent;border-color:#DDD;color:#666;padding:8px 16px;font-size:13px">PDF İndir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center fade-up">
+      <button class="btn-primary-hero" onclick="void(0)">Tüm Başarı Hikayelerini İncele →</button>
+      <button class="btn-ghost-hero ms-3" style="background:transparent;border-color:#DDD;color:#333">Sektörünüze Göre Filtrele</button>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO CTA -->
+<section id="demoCta">
+  <div class="cta-glow"></div>
+  <div class="container" style="position:relative;z-index:2">
+    <div class="row justify-content-center text-center mb-5">
+      <div class="col-lg-8">
+        <div class="section-eyebrow fade-up" style="color:rgba(255,255,255,.4);justify-content:center;display:flex">Bir adım uzaktasınız</div>
+        <h2 class="cta-h2 fade-up">30 dakikada operasyonunuzun nasıl değişeceğini görün.</h2>
+        <p class="cta-sub fade-up">Uzun toplantılar yok. Satış baskısı yok. Kendi operasyonunuzun verileriyle, size özel hazırlanmış bir demo.</p>
+      </div>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-5 fade-up">
+        <div class="demo-form-card">
+          <h4>Demo İste</h4>
+          <p class="form-lead">Kredi kartı yok · Yükümlülük yok</p>
+          <div class="form-group">
+            <label>Şirketiniz</label>
+            <input type="text" class="form-control-custom" placeholder="ABC Gıda A.Ş.">
+          </div>
+          <div class="form-group">
+            <label>Ad Soyad</label>
+            <input type="text" class="form-control-custom" placeholder="Ad Soyad">
+          </div>
+          <div class="form-group">
+            <label>Kurumsal E-posta</label>
+            <input type="email" class="form-control-custom" placeholder="ad@sirket.com">
+          </div>
+          <div class="form-group">
+            <label>Unvanınız</label>
+            <input type="text" class="form-control-custom" placeholder="Ticari Direktör">
+          </div>
+          <div class="form-group">
+            <label>En Öncelikli Operasyon</label>
+            <select class="form-control-custom">
+              <option value="">Seçiniz...</option>
+              <option>Saha Satış Operasyonları</option>
+              <option>Distribütör Operasyonları</option>
+              <option>Dağıtım Operasyonları</option>
+              <option>Raf ve Merchandising</option>
+              <option>B2B Ticaret</option>
+              <option>Ticari Pazarlama</option>
+              <option>Analitik ve Karar Destek</option>
+            </select>
+          </div>
+          <button class="btn-submit" id="submitBtn">Demo Talep Gönder →</button>
+          <p class="friction-sm">Genellikle 24 saat içinde dönüş yapıyoruz.</p>
+        </div>
+      </div>
+      <div class="col-lg-5 fade-up">
+        <div class="explore-card">
+          <h4>Kendi Başına Keşfet</h4>
+          <p>Hesap oluşturmadan, form doldurmadan X-Mobility'yi 15 dakikada keşfedin. Guided tour ile kendi hızınızda ilerleyin.</p>
+          <ul class="explore-checks">
+            <li>
+              <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#3B9EFF" stroke-width="2"><polyline points="2 6 5 9 10 3"/></svg></div>
+              Saha satış dashboardı
+            </li>
+            <li>
+              <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#3B9EFF" stroke-width="2"><polyline points="2 6 5 9 10 3"/></svg></div>
+              Distribütör paneli
+            </li>
+            <li>
+              <div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#3B9EFF" stroke-width="2"><polyline points="2 6 5 9 10 3"/></svg></div>
+              Analitik ekranı
+            </li>
+          </ul>
+          <button class="btn-explore">Platforma Hemen Gir →</button>
+          <p style="font-size:11px;color:rgba(255,255,255,.35);text-align:center;margin-top:12px">Kayıt gerekmez · Demo verisiyle çalışır · 15 dakika</p>
+        </div>
+      </div>
+    </div>
+    <div class="compliance-bar">
+      <span class="comp-item">🔒 ISO 27001</span>
+      <span class="comp-dot"></span>
+      <span class="comp-item">✓ SOC 2 Type II</span>
+      <span class="comp-dot"></span>
+      <span class="comp-item">🇪🇺 GDPR</span>
+      <span class="comp-dot"></span>
+      <span class="comp-item">🇹🇷 Verileriniz Türkiye'de saklanır</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-logo">DBH<span>Soft</span></div>
+        <p class="footer-desc">FMCG operasyonlarını tek platformda birleştiren X-Mobility ile saha satışından distribütör yönetimine, raf takibinden dağıtım optimizasyonuna.</p>
+      </div>
+      <div class="col-lg-2">
+        <div class="footer-col-title">Platform</div>
+        <a href="#" class="footer-link">X-Mobility</a>
+        <a href="#" class="footer-link">Entegrasyonlar</a>
+        <a href="#" class="footer-link">API Docs</a>
+        <a href="#" class="footer-link">Güvenlik</a>
+      </div>
+      <div class="col-lg-2">
+        <div class="footer-col-title">Çözümler</div>
+        <a href="#" class="footer-link">Saha Satış</a>
+        <a href="#" class="footer-link">Distribütör</a>
+        <a href="#" class="footer-link">Dağıtım</a>
+        <a href="#" class="footer-link">Merchandising</a>
+      </div>
+      <div class="col-lg-2">
+        <div class="footer-col-title">Şirket</div>
+        <a href="#" class="footer-link">Hakkımızda</a>
+        <a href="#" class="footer-link">Kariyer</a>
+        <a href="#" class="footer-link">Blog</a>
+        <a href="#" class="footer-link">İletişim</a>
+      </div>
+      <div class="col-lg-2">
+        <div class="footer-col-title">Kaynaklar</div>
+        <a href="#" class="footer-link">Vaka Çalışmaları</a>
+        <a href="#" class="footer-link">Webinarlar</a>
+        <a href="#" class="footer-link">Destek Merkezi</a>
+        <a href="#" class="footer-link">Status</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 DBHSoft. Tüm hakları saklıdır.</div>
+      <div class="d-flex gap-3">
+        <a href="#" class="footer-link" style="margin:0">Gizlilik Politikası</a>
+        <a href="#" class="footer-link" style="margin:0">KVKK</a>
+        <a href="#" class="footer-link" style="margin:0">Kullanım Koşulları</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>20);
+});
+
+// Build dashboard bars
+const bars=[65,80,70,90,85,94,88];
+const chart=document.getElementById('dashChart');
+bars.forEach(h=>{
+  const b=document.createElement('div');
+  b.className='dash-bar';
+  b.style.height=h*0.6+'px';
+  chart.appendChild(b);
+});
+
+// Fade-up observer
+const fader=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');fader.unobserve(e.target);}});
+},{threshold:.15});
+document.querySelectorAll('.fade-up').forEach(el=>fader.observe(el));
+
+// KPI counters
+function countUp(el,target,duration,suffix){
+  let start=0;const step=target/((duration/16));
+  const timer=setInterval(()=>{
+    start=Math.min(start+step,target);
+    const val=Math.floor(start);
+    el.textContent=target>=10000?val.toLocaleString('tr-TR'):val;
+    if(start>=target)clearInterval(timer);
+  },16);
+}
+
+const kpiObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.kpi-counter').forEach(c=>{
+        countUp(c,parseInt(c.dataset.target),1200);
+      });
+      e.target.querySelectorAll('.gm-counter').forEach(c=>{
+        countUp(c,parseInt(c.dataset.target),1400);
+      });
+      kpiObs.unobserve(e.target);
+    }
+  });
+},{threshold:.4});
+document.getElementById('kpiBand') && kpiObs.observe(document.getElementById('kpiBand'));
+document.getElementById('globalMap') && kpiObs.observe(document.getElementById('globalMap'));
+
+// Form submit
+document.getElementById('submitBtn').addEventListener('click',function(){
+  const name=document.querySelector('[placeholder="Ad Soyad"]').value;
+  const company=document.querySelector('[placeholder="ABC Gıda A.Ş."]').value;
+  if(!name||!company){this.textContent='Lütfen tüm alanları doldurun.';this.style.background='#D97B1A';setTimeout(()=>{this.textContent='Demo Talep Gönder →';this.style.background='';},2000);return;}
+  this.textContent='✓ Talebiniz Alındı!';
+  this.style.background='#0B7A63';
+  this.disabled=true;
+  const p=this.nextElementSibling;
+  p.innerHTML=`Teşekkürler <b>${name}</b> — ${company} için en uygun demo gündemini hazırlıyoruz. En geç yarın bir uzmanımız sizinle iletişime geçecek.`;
+  p.style.color='#0B7A63';p.style.fontSize='13px';
+});
+</script>
+</body>
+</html>

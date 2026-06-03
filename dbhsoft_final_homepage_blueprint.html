@@ -1,0 +1,248 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+body{font-size:13px}
+.doc{color:var(--color-text-primary);line-height:1.6;font-size:13px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0 16px}
+.toc-btn{padding:4px 10px;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:20px;background:transparent;color:var(--color-text-secondary);cursor:pointer;transition:all .15s}
+.toc-btn:hover,.toc-btn.active{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+.section-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:14px;overflow:hidden}
+.section-header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer;user-select:none}
+.sec-index{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.sec-name{font-size:13px;font-weight:500;flex:1;color:var(--color-text-primary)}
+.sec-tag{font-size:11px;padding:2px 8px;border-radius:20px}
+.chevron{color:var(--color-text-tertiary);font-size:13px;transition:transform .2s}
+.open .chevron{transform:rotate(180deg)}
+.section-body{display:grid;grid-template-columns:140px 1fr;border-bottom:0.5px solid var(--color-border-tertiary)}
+.section-body:last-child{border-bottom:none}
+.field-row{display:contents}
+.field-label{padding:9px 14px;font-size:11px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.05em;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);line-height:1.4;display:flex;align-items:flex-start;padding-top:10px}
+.field-value{padding:9px 14px;font-size:13px;color:var(--color-text-primary);border-bottom:0.5px solid var(--color-border-tertiary);line-height:1.55}
+.field-label:last-of-type,.field-value:last-child{border-bottom:none}
+.copy{background:var(--color-background-info);border-radius:var(--border-radius-md);padding:8px 12px;color:var(--color-text-info);font-size:13px;line-height:1.5;margin-bottom:5px}
+.copy-h{font-weight:500;font-size:14px}
+.copy-sub{font-size:12px;color:var(--color-text-secondary);margin-top:3px;font-style:italic}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:20px;margin:2px 3px 2px 0}
+.t-info{background:var(--color-background-info);color:var(--color-text-info)}
+.t-ok{background:var(--color-background-success);color:var(--color-text-success)}
+.t-warn{background:var(--color-background-warning);color:var(--color-text-warning)}
+.t-neu{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary)}
+.t-err{background:var(--color-background-danger);color:var(--color-text-danger)}
+.note{border-radius:var(--border-radius-md);padding:7px 10px;font-size:12px;line-height:1.5;margin-top:5px}
+.note-ux{background:var(--color-background-warning);color:var(--color-text-warning)}
+.note-fig{background:var(--color-background-success);color:var(--color-text-success)}
+.note-vis{border:0.5px dashed var(--color-border-secondary);color:var(--color-text-secondary)}
+.cta-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.cta-p{padding:6px 14px;font-size:12px;font-weight:500;border-radius:var(--border-radius-md);background:var(--color-background-info);color:var(--color-text-info);border:0.5px solid var(--color-border-info)}
+.cta-s{padding:6px 14px;font-size:12px;font-weight:500;border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px}
+.card-s{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 10px;font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.card-s b{color:var(--color-text-primary);font-weight:500;display:block;margin-bottom:2px}
+.hidden .section-body-wrap{display:none}
+.lbl-row{display:flex;align-items:baseline;gap:6px;margin-bottom:3px}
+.lbl{font-size:11px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.04em}
+</style>
+
+<div class="sr-only">DBHSoft Ana Sayfa — Nihai Blueprint. 9 bölüm, her biri için tam copy, görsel yönergesi ve Figma notları içerir.</div>
+
+<div class="doc">
+<div class="toc" id="toc"></div>
+<div id="sections"></div>
+</div>
+
+<script>
+const S=[
+{
+  n:"01",name:"Hero",color:"#185FA5",tc:"#E6F1FB",tag:"Dönüşüm",tagCls:"t-info",
+  fields:[
+    {l:"Bölüm amacı",v:`İlk 4 saniyede <b>kim olduğumuzu</b> ve <b>ne kazandırdığımızı</b> net olarak söylemek. Ziyaretçiyi sayfada tutmak, demo aksiyonu almak.`},
+    {l:"Hedef persona",v:`<span class="tag t-neu">Ticari Direktör</span><span class="tag t-neu">Genel Müdür</span><span class="tag t-neu">COO / Operasyon Direktörü</span> — karar veren, bütçe sahibi profil.`},
+    {l:"Eyebrow text",v:`<div class="copy"><span style="font-size:12px;opacity:.85">18 ülkede 200'den fazla FMCG şirketinin operasyon platformu</span></div><div class="copy-sub">Eyebrow: 13px · üst boşluk · marka rengiyle ince çizgi sol aksanı · ALL CAPS değil, sentence case</div>`},
+    {l:"Başlık (H1)",v:`<div class="copy"><span class="copy-h">Satmayan raf.<br>Görünmeyen saha.<br>Geç gelen sipariş.<br>Hepsinin maliyeti var.</span></div><div class="copy-sub">H1 · 52–60px · Bold · Koyu fon üzerinde beyaz · 3 satır yapısı intentional: ritim + nefes + son darbe maliyet vurgusu · "Hepsinin maliyeti var." satırı farklı renk aksanı alabilir (marka turkoaz/amber)</div>`},
+    {l:"Alt başlık",v:`<div class="copy">X-Mobility ile tüm FMCG operasyonunuzu tek platformdan görün, yönetin ve büyütün.</div><div class="copy-sub">20–22px · Regular weight · Maks 1 satır · Tek fiil vaat: "büyütün" — önceki versiyondaki 3 fiil hatasından kaçınıldı</div>`},
+    {l:"CTA",v:`<div class="cta-row"><span class="cta-p">Demo İste — 30 Dakika, Ücretsiz</span><span class="cta-s">Platformu Keşfet →</span></div><div class="copy-sub" style="margin-top:6px">Birincil: dolgu buton, marka rengi, 16px · İkincil: ghost/text, ok ikon · İkisi arasında 16px boşluk · Altında küçük friction azaltıcı: "Kredi kartı yok · Yükümlülük yok · 24 saat içinde dönüş"</div>`},
+    {l:"Görsel tipi",v:`<div class="note note-vis">Koyu lacivert arka plan (#0A1628 önerilen). Sağ %50'de: X-Mobility dashboardının gerçek ekranı — hafif sağa yatık perspektif (3D tilt ~8°). Dashboard içinde canlı harita + saha pin'leri + 2 adet metrik kart görünmeli. Ekran altında hafif "ışıma" değil düz border-accent. Sol %50 metin alanı. Responsive: mobilde ekran görseli alta geçer, tam genişlik.</div>`},
+    {l:"UX notları",v:`<div class="note note-ux">⚑ Sticky nav: Logo + Ana Menü + "Demo İste" CTA, scroll'da görünür kalır. Nav arka planı scroll başlayınca beyaz/koyu geçiş yapar (JS IntersectionObserver). Hero yüksekliği: 100vh. Sayfanın alt ucunda "Aşağı kaydır" chevron animasyonu. Mobil: metin %100 genişlik, görsel alta stack.</div>`},
+    {l:"Figma notları",v:`<div class="note note-fig">▸ Frame: 1440px wide · Hero frame yüksekliği: 900px (desktop) / 812px (mobile). ▸ Metin grid: 12 col, 1140px max-width, col 1–5 metin, col 7–12 görsel. ▸ H1 için "Display" text style oluştur: 56px / Bold / Line-height 1.15 / Letter-spacing -0.5px. ▸ Eyebrow için ayrı text style: 13px / Regular / Tracking +0.08em. ▸ Arka plan katmanı: Solid fill #0A1628 — gradient yok. ▸ Dashboard görseli: Component olarak hazırla, "Hero/ProductShot" adıyla kaydet. ▸ CTA buton component: Primary/Hero ve Secondary/Hero varyantları ayrı.</div>`}
+  ]
+},
+{
+  n:"02",name:"Referans Logo Bandı",color:"#444441",tc:"#F1EFE8",tag:"Güven",tagCls:"t-neu",
+  fields:[
+    {l:"Bölüm amacı",v:`Hero'nun hemen altında <b>kategorik güven</b> kurmak. "Büyükler de kullanıyor" sinyalini tek bakışta vermek. Şüpheyi hero bölümünden çıkmadan kırmak.`},
+    {l:"Hedef persona",v:`<span class="tag t-neu">Tüm persona</span> — özellikle ilk ziyaretçi. Karar vericinin zihninde "bu şirket benim kalibremde mi?" sorusunu yanıtlamak.`},
+    {l:"Üst etiket",v:`<div class="copy"><span style="font-size:12px">Dünyanın önde gelen FMCG markalarının güvendiği platform</span></div>`},
+    {l:"İçerik",v:`<b>Logo bant — 8 logo, tek satır:</b><div class="card-s" style="margin-top:6px">Sıralama önerisi (soldan sağa): <b>Coca-Cola</b> · [FMCG Markası B] · [FMCG Markası C] · [FMCG Markası D] · [FMCG Markası E] · [FMCG Markası F] · [FMCG Markası G] · [FMCG Markası H]<br><br>Coca-Cola <b>kesinlikle birinci sıradadır</b>. Diğer logolar şirkete bırakılmış placeholder.</div><div class="copy-sub" style="margin-top:5px">Logolar gri-ton (#888) — hover'da gerçek logo rengi açılır. Animasyon: opacity transition 200ms. Logo yüksekliği: 24–32px, tümü eşit optik ağırlık.</div>`},
+    {l:"CTA",v:`CTA yok. Bu bant sadece güven verir — aksiyon talep etmez.`},
+    {l:"Görsel tipi",v:`<div class="note note-vis">Beyaz veya çok açık gri (#F8F8F6) arka plan. Logo bant yatay, ortalanmış. Üstte ve altta 32px padding. Logolar arası 48px gap. Masaüstü: 8 logo tek satır. Tablet: 4+4 iki satır. Mobil: 3+3+2 üç satır veya yatay scroll.</div>`},
+    {l:"UX notları",v:`<div class="note note-ux">⚑ Marquee/otomatik kaydırma KULLANILMAZ — durağan logo grid enterprise güven sinyali verir, animasyon ucuz hissettirir. Logo sayısı 8'i geçerse "ve X daha" metin linki eklenir, ayrı müşteri sayfasına yönlendirir.</div>`},
+    {l:"Figma notları",v:`<div class="note note-fig">▸ Frame: Full-width, yükseklik 96px (desktop). ▸ Her logo için ayrı component: "Logo/[ŞirketAdı]" — Gray ve Color varyantı. ▸ Auto-layout: horizontal, space-between, center-align. ▸ Top/Bottom padding: 32px. ▸ Max-width container: 1140px, centered. ▸ Separator line: 0.5px #E5E5E0, üstte ve altta.</div>`}
+  ]
+},
+{
+  n:"03",name:"KPI / Güven Bandı",color:"#0F6E56",tc:"#E1F5EE",tag:"Kanıt",tagCls:"t-ok",
+  fields:[
+    {l:"Bölüm amacı",v:`Sayısal kanıt ile ölçek güveni vermek. Logo bandı "kimin kullandığını" söyler; KPI bandı "ne kadar büyük olduğunu" söyler. İkisi birlikte kategorik güveni tamamlar.`},
+    {l:"Hedef persona",v:`<span class="tag t-neu">CFO</span><span class="tag t-neu">COO</span><span class="tag t-neu">IT Direktörü</span> — ölçek ve stabilite arayan profil.`},
+    {l:"Başlık",v:`Başlık yok. Sayılar kendi konuşur. Üst etiket isteğe bağlı: <div class="copy" style="margin-top:4px"><span style="font-size:12px;opacity:.8">Rakamlarla DBHSoft</span></div>`},
+    {l:"İçerik",v:`<b>4 metrik kart — yatay sıra:</b><div class="grid2" style="margin-top:6px"><div class="card-s"><b>200+</b>Aktif FMCG müşterisi<br><span style="font-size:11px;color:var(--color-text-tertiary)">Türkiye, MENA, CIS ve Afrika genelinde</span></div><div class="card-s"><b>18 Ülke</b>Kesintisiz operasyon<br><span style="font-size:11px;color:var(--color-text-tertiary)">Çok dilli, çok para birimli destek</span></div><div class="card-s"><b>5 Milyon+</b>Günlük işlem<br><span style="font-size:11px;color:var(--color-text-tertiary)">Gerçek zamanlı, %99.7 uptime SLA</span></div><div class="card-s"><b>4 Hafta</b>Ortalama devreye alım süresi<br><span style="font-size:11px;color:var(--color-text-tertiary)">ERP entegrasyonu dahil, veri göçü dahil</span></div></div><div class="copy-sub" style="margin-top:6px">"4 Hafta" kartı diğerlerinden görsel olarak ayrışır — marka rengiyle ince üst border aksanı alır. Bu diferansiyatördür, rakamsal ölçek değil.</div>`},
+    {l:"CTA",v:`CTA yok. Metrikler altında isteğe bağlı: <span class="tag t-neu">ISO 27001</span><span class="tag t-neu">SOC 2 Type II</span><span class="tag t-neu">GDPR Uyumlu</span> compliance badge satırı.`},
+    {l:"Görsel tipi",v:`<div class="note note-vis">Açık yüzey (#F5F5F2 veya beyaz). 4 kart yatay grid, eşit genişlik. Kart arka planı: beyaz, 0.5px border, hafif radius. Büyük rakam: 40–48px / Bold. Alt açıklama: 13px / Regular. Context satırı: 12px / Tertiary. Kartlar arası 20px gap.</div>`},
+    {l:"UX notları",v:`<div class="note note-ux">⚑ "4 Hafta" kartı marka aksanı ile diğerlerinden ayrışır — sadece bu kartta üst kenarda 3px marka rengi border. Sayılar IntersectionObserver ile count-up animasyonu (scroll'a girince başlar). Mobil: 2×2 grid.</div>`},
+    {l:"Figma notları",v:`<div class="note note-fig">▸ 4 kart: Auto-layout, horizontal, gap 20px, her kart equal-width (minmax). ▸ Büyük rakam için ayrı text style: "Metric/Display" — 44px / Bold / marka rengi. ▸ "4 Hafta" kartı için varyant: "KPICard/Accent" — top border 3px brand color. ▸ Compliance badges: chip component, "Badge/Compliance" adıyla. ▸ Bölüm padding: 64px top/bottom.</div>`}
+  ]
+},
+{
+  n:"04",name:"Problemler",color:"#993C1D",tc:"#FAECE7",tag:"Empati",tagCls:"t-err",
+  fields:[
+    {l:"Bölüm amacı",v:`Ziyaretçinin kendi acısını görmesini sağlamak. "Bu beni anlatıyor" dedirtmek. Güven inşasından sonra empati kurulur — böylece çözüme geçiş organik hisseder.`},
+    {l:"Hedef persona",v:`<span class="tag t-neu">Ticari Direktör</span><span class="tag t-neu">Saha Satış Müdürü</span><span class="tag t-neu">Operasyon Direktörü</span> — günlük acıları yaşayan, karar sürecini başlatan profil.`},
+    {l:"Üst etiket",v:`<div class="copy"><span style="font-size:12px">FMCG'nin kronik sorunları</span></div>`},
+    {l:"Başlık (H2)",v:`<div class="copy"><span class="copy-h">Operasyonunuz sizi değil,<br>siz operasyonunuzu mu yönetiyorsunuz?</span></div><div class="copy-sub">H2 · 40–44px · Bold · Soru yapısı intentional: ziyaretçiyi aktif düşünmeye iter · İki satır, ritim kırılmadan</div>`},
+    {l:"Alt başlık",v:`<div class="copy">Her görünmeyen saha ziyareti, her gecikmeli rapor, her boş raf —<br>bunların toplamı yıllık milyonlarca lira kayıp demektir.</div><div class="copy-sub">18px · Regular · "Maliyet" kelimesi ilk kez burada beliriyor — CFO/GM'e para diliyle konuşuyor</div>`},
+    {l:"İçerik",v:`<b>5 problem kartı — 3+2 grid:</b><div class="grid2" style="margin-top:6px"><div class="card-s"><b>Saha körü</b>Saha ekibinizin nerede olduğunu, ziyaretlerin tamamlanıp tamamlanmadığını gün sonunda öğreniyorsunuz. O güne ait kararlar zaten çoktan geçmiş.</div><div class="card-s"><b>Distribütör belirsizliği</b>Kanal stoğu ve sekonder satış veriniz tahmine dayalı. Haftalık raporlar hatalı, iki hafta gecikmeli ve tartışmalı.</div><div class="card-s"><b>Boş raf, sessiz kayıp</b>OOS ne zaman başladı? Hangi nokta, hangi SKU? Bunu sahadan öğrenene kadar rakibiniz o rafı dolduruyor.</div><div class="card-s"><b>Teslimat karanlığı</b>Araç yolda mı, teslim etti mi, imza alındı mı? Bu soruların cevabı hâlâ telefon görüşmesinde aranıyor.</div></div><div class="card-s" style="margin-top:7px"><b>Kampanya bütçesi görünmez oldu</b>Promosyon harcamanızın ne kadarı gerçek satışa dönüştü? Cevabı kampanya bittikten iki ay sonra çıkıyorsa, bütçenizi kör harcamışsınız demektir.</div>`},
+    {l:"CTA",v:`<div class="cta-row" style="margin-top:8px"><span class="cta-s">Bu sorunları nasıl çözüyoruz? →</span></div><div class="copy-sub">Soft CTA — bölümün alt kısmında, bir sonraki bölüme scroll bağlantısı (anchor link #platform)</div>`},
+    {l:"Görsel tipi",v:`<div class="note note-vis">Çok hafif ısıl yüzey (#FBF9F7 veya #F5F2EF) — ana beyazdan ayrışır, bölüm sınırını hissettirir. Her kartın solunda 32px'lik ikon (Tabler outline) — coral/kırmızı ton. Kart: beyaz yüzey, 0.5px border, 16px radius. 3+2 grid: 3 kart üst sıra, 2 kart alt sıra ortalanmış. Alt kart (%100 veya iki kolon genişliği) isteğe bağlı.</div>`},
+    {l:"UX notları",v:`<div class="note note-ux">⚑ Kart başlıkları H3 (SEO). Kartlar tıklanabilir değil — sadece içerik, aksiyona yönlendirmez. Bölüm genişliği maks 960px, ortalanmış. Mobil: tek kolon stack.</div>`},
+    {l:"Figma notları",v:`<div class="note note-fig">▸ Problem kartı component: "ProblemCard" — ikon slot (24px), başlık (16px/500), açıklama (14px/400). ▸ İkon rengi: Coral 600 (#993C1D). ▸ Kart border: 0.5px Coral 100. ▸ Bölüm arka plan: #FAF8F6 (hardcode — ısıl ton, CSS var değil). ▸ Grid: 3 col desktop, 1 col mobile. ▸ Bölüm padding: 80px top/bottom. ▸ Max-width: 960px centered.</div>`}
+  ]
+},
+{
+  n:"05",name:"X-Mobility Platformu",color:"#185FA5",tc:"#E6F1FB",tag:"Ürün",tagCls:"t-info",
+  fields:[
+    {l:"Bölüm amacı",v:`X-Mobility'yi ürün değil <b>FMCG operasyon platformu</b> olarak konumlandırmak. Teknik ikna değil iş çıktısı ikna. Diferansiyatörleri organik olarak bu bölüme dağıtmak.`},
+    {l:"Hedef persona",v:`<span class="tag t-neu">COO / Operasyon Direktörü</span><span class="tag t-neu">IT / Dijital Dönüşüm Müdürü</span> — hem iş değeri hem teknik uygulanabilirlik arayan çift profil.`},
+    {l:"Üst etiket",v:`<div class="copy"><span style="font-size:12px">X-Mobility — FMCG operasyon platformu</span></div>`},
+    {l:"Başlık (H2)",v:`<div class="copy"><span class="copy-h">FMCG için inşa edildi.<br>ERP'nize bağlanır.<br>4 haftada canlıya geçer.</span></div><div class="copy-sub">H2 · 40px · Bold · 3 satır yapısı: sektör odağı → teknik uyum → hız avantajı. Her satır ayrı bir itirazı bertaraf eder. "4 haftada" bu bölümde ilk kez tam cümle olarak geliyor.</div>`},
+    {l:"Alt başlık",v:`<div class="copy">Genel amaçlı CRM veya ERP eklentileri FMCG'nin karmaşıklığını taşımaz. X-Mobility, rota yönetiminden raf takibine, distribütör portalından kampanya ROI'sına — yalnızca FMCG için tasarlandı.</div>`},
+    {l:"İçerik",v:`<b>Sol: 3 diferansiyatör (dikey liste) — Sağ: Platform mimarisi diyagramı veya ürün ekranı</b><div class="grid2" style="margin-top:6px"><div class="card-s"><b>FMCG-native veri modeli</b>SKU, rota, ziyaret, raf, kanal — bunlar platformun çekirdeğinde. Sonradan eklenmemiş, başından inşa edilmiş.</div><div class="card-s"><b>Offline-first mobil</b>Saha ekibi bağlantısız ortamda çalışır. Sinyal geldiğinde otomatik senkronize olur. Hiçbir veri kaybolmaz.</div></div><div class="card-s" style="margin-top:7px"><b>250+ hazır entegrasyon</b>SAP, Oracle, Microsoft Dynamics ve tüm yaygın ERP sistemleri. Ayrı veri ambarı kurmanıza gerek yok. Mevcut altyapınızla çalışır.</div><div class="copy-sub" style="margin-top:6px">Sağ panel: Basit blok diyagram — X-Mobility Core merkez, üstten ERP/IoT/Mobil/3.Taraf giriyor, alttan Dashboard/API/Raporlama çıkıyor. Alternatif: gerçek ürün ekranı mockup frame içinde.</div>`},
+    {l:"CTA",v:`<div class="cta-row"><span class="cta-p">Platformu Tanıyın →</span><span class="cta-s">Teknik Döküman İndir</span></div>`},
+    {l:"Görsel tipi",v:`<div class="note note-vis">Beyaz arka plan. İki kolonlu layout: Sol %55 metin + diferansiyatörler, Sağ %45 platform görsel. Görsel seçeneği 1: ürün dashboard'u hafif border-frame içinde. Görsel seçeneği 2: mimari blok diyagram (SVG). Entegrasyon logoları satırı (SAP, Oracle, MS) görselin altında veya diferansiyatörler bölümünün altında.</div>`},
+    {l:"UX notları",v:`<div class="note note-ux">⚑ "4 Haftada Canlıya" mesajı H2'de çıktı — ek bir badge veya callout kartıyla pekiştirilmeli (örn: yeşil arka planlı "⚡ Ortalama devreye alım: 4 hafta" pill). Entegrasyon logoları sayısı 6'yı aşarsa "+240 entegrasyon" metin linki eklenir.</div>`},
+    {l:"Figma notları",v:`<div class="note note-fig">▸ 2-col layout: Sol 7/12 col, Sağ 5/12 col. ▸ "4 Hafta" vurgu pill: component "Badge/SpeedAccent" — yeşil bg, bold metin, 24px radius. ▸ Entegrasyon logoları: "IntegrationLogo" component serisi, 28px yükseklik, gri ton. ▸ Platform diyagramı: ayrı Figma frame, export edilebilir SVG olarak hazırla. ▸ Diferansiyatör kartları: "FeatureCard/Horizontal" — sol ikon, sağ metin.</div>`}
+  ]
+},
+{
+  n:"06",name:"Operasyonlar",color:"#534AB7",tc:"#EEEDFE",tag:"Çözümler",tagCls:"t-info",
+  fields:[
+    {l:"Bölüm amacı",v:`Her ziyaretçinin kendi sorununu ve çözümünü bulmasını sağlamak. 7 modül arasında kişisel yolculuk oluşturmak. Operasyon sayfalarına trafik yönlendirmek.`},
+    {l:"Hedef persona",v:`<span class="tag t-neu">Saha Satış Müdürü</span><span class="tag t-neu">Lojistik Direktörü</span><span class="tag t-neu">Ticari Pazarlama</span><span class="tag t-neu">Category Manager</span> — her biri kendi modülünü tanıyacak.`},
+    {l:"Üst etiket",v:`<div class="copy"><span style="font-size:12px">Değer zincirinizin her halkası için</span></div>`},
+    {l:"Başlık (H2)",v:`<div class="copy"><span class="copy-h">Hangi operasyonunuzu dönüştürmek istiyorsunuz?</span></div><div class="copy-sub">H2 · 36–40px · Soru formatı ziyaretçiyi aktif seçim yapmaya iter · Pasif okuma değil, engagement</div>`},
+    {l:"Alt başlık",v:`<div class="copy">Tek bir modülle başlayın. İhtiyaç duydukça genişletin. Tüm modüller aynı platformda, aynı veriyle çalışır.</div>`},
+    {l:"İçerik",v:`<b>7 operasyon kartı — 4+3 grid:</b><div class="grid2" style="margin-top:6px"><div class="card-s"><b>01 · Saha Satış Operasyonları</b><i>"Sahanızı görün, satışınızı yönetin."</i><br>Rota planı · Ziyaret takibi · Anlık sipariş · GPS doğrulama</div><div class="card-s"><b>02 · Distribütör Operasyonları</b><i>"Kanalınızı kontrol altına alın."</i><br>Sekonder satış · DMS · Kanal performansı · Prim yönetimi</div><div class="card-s"><b>03 · Dağıtım Operasyonları</b><i>"Her teslimat, tam zamanında."</i><br>Rota optimizasyon · ePOD · Araç takibi · İade yönetimi</div><div class="card-s"><b>04 · Raf ve Merchandising</b><i>"Raf boşsa, satış da yoktur."</i><br>AI raf denetimi · OOS alarm · Planogram uyumu · Rakip takip</div><div class="card-s"><b>05 · B2B Ticaret Operasyonları</b><i>"Siparişi alın, anında işleyin."</i><br>Self-servis portal · ERP entegrasyon · e-Fatura</div><div class="card-s"><b>06 · Ticari Pazarlama</b><i>"Promosyon yaydı mı? Kanıtlayın."</i><br>Kampanya takibi · Saha aktivasyon · ROI ölçümü</div></div><div class="card-s" style="margin-top:7px"><b>07 · Analitik ve Karar Destek</b> · <i>"Veriyi görün, kararı anında verin."</i> · Birleşik FMCG dashboard · KPI takibi · Anomali tespiti · Yönetici özet raporu</div><div class="copy-sub" style="margin-top:6px">Kart 07 (Analitik) tam genişlik — tüm diğer modülleri bağlar, "üst katman" mesajı verir.</div>`},
+    {l:"CTA",v:`Her kartta hover'da: <span class="cta-s">Detaylı İncele →</span> (ilgili operasyon sayfasına link). Bölüm altında: <div class="cta-row" style="margin-top:4px"><span class="cta-s">Tüm Çözümleri Gör →</span></div>`},
+    {l:"Görsel tipi",v:`<div class="note note-vis">Açık gri (#F8F8F6) arka plan — önceki beyaz bölümden görsel ayrım sağlar. 4+3 kart grid (veya 3+2+2). Her kartta sol üstte iki haneli numara (01–07) — çok hafif, tertiary renk. Her kart için ayırt edici ikon (Tabler outline, 20px, marka aksanı rengi). Kartlar hover'da: hafif yukarı taşıma + CTA belirir. Kart 07 (Analitik): tam genişlik, farklı arka plan tonu.</div>`},
+    {l:"UX notları",v:`<div class="note note-ux">⚑ Kart başlıkları H3 (SEO — "/cozumler/saha-satis-operasyonlari" gibi). Hover CTA animasyonu: opacity 0 → 1, 150ms. "En çok tercih edilen" badge'i kart 01'e (Saha Satış) eklenebilir — öne çıkarma taktiği. Mobil: tek kolon, tüm kartlar stack.</div>`},
+    {l:"Figma notları",v:`<div class="note note-fig">▸ OperationCard component: "OpCard/Default" ve "OpCard/Wide" (kart 07 için) varyantları. ▸ Kart boyutu: 260×180px (Default), full-width×100px (Wide). ▸ Hover state: component property olarak tanımla — "Hover: false/true". ▸ Kart numarası: ayrı layer, opacity %30, 11px/500. ▸ Bölüm arka plan: #F8F8F6 (solid). ▸ Grid gap: 16px.</div>`}
+  ]
+},
+{
+  n:"07",name:"Global Operasyon Gücü",color:"#085041",tc:"#E1F5EE",tag:"Ölçek",tagCls:"t-ok",
+  fields:[
+    {l:"Bölüm amacı",v:`Enterprise ölçek ve global güvenilirlik hissi yaratmak. Sayfanın görsel "nefes alma" momenti — yoğun içerik bölümlerinden sonra etkileyici, geniş, az metinli bir bölüm.`},
+    {l:"Hedef persona",v:`<span class="tag t-neu">C-Level / GM</span><span class="tag t-neu">IT Direktörü</span><span class="tag t-neu">Procurement</span> — enterprise onay sürecindeki profiller.`},
+    {l:"Üst etiket",v:`<div class="copy"><span style="font-size:12px">Küresel ölçekte, yerel uzmanlıkla</span></div>`},
+    {l:"Başlık (H2)",v:`<div class="copy"><span class="copy-h">18 ülke.<br>5 milyon işlem.<br>Her gün.</span></div><div class="copy-sub">H2 · 44–52px · Bold · Kısa, ritimli, bıçak gibi · "Her gün" son satırı operasyonel güvenilirlik vurgusu</div>`},
+    {l:"Alt başlık",v:`<div class="copy">Türkiye'den Orta Asya'ya, Körfez'den Afrika'ya — farklı mevzuatlar, farklı para birimleri, farklı diller. DBHSoft hepsinde çalışır.</div>`},
+    {l:"İçerik",v:`<b>Dünya haritası + sağ panel metrikler:</b><div class="card-s" style="margin-top:6px">Sol %60: Dünya haritası SVG — aktif ülkeler vurgulu (koyu teal), pasif ülkeler soluk. Her aktif ülkede pin işareti. Hover'da: ülke adı + aktif müşteri sayısı tooltip.<br><br>Sağ %40: 4 metrik dikey:<br>• <b>200+</b> Aktif müşteri<br>• <b>18</b> Ülke<br>• <b>50.000+</b> Aktif saha kullanıcısı<br>• <b>12</b> Dil desteği<br><br>Alt: 3 adet "yerel güç" badge: "Yerel veri merkezi opsiyonu" · "Çok para birimi" · "7/24 teknik destek"</div>`},
+    {l:"CTA",v:`<span class="cta-s">Ülkenizde hizmet veriyoruz →</span>`},
+    {l:"Görsel tipi",v:`<div class="note note-vis">Koyu teal arka plan (#085041) — sayfa genelinde görsel farklılaşma noktası, "full-bleed dark section". Metin beyaz. Harita: SVG, koyu arka plan üzerinde açık teal ülke filleri. Metrikler: büyük beyaz rakam + açık teal label. Bu bölüm tam genişlik (1440px), iç container max 1140px.</div>`},
+    {l:"UX notları",v:`<div class="note note-ux">⚑ Harita interaktif (hover tooltip). Reduced-motion: hover tooltip animasyonları devre dışı. Mobil: harita alta, metrikler 2×2 grid üste.</div>`},
+    {l:"Figma notları",v:`<div class="note note-fig">▸ Section arka plan: solid #085041 — Figma'da section fill olarak ata, frame değil. ▸ Harita: ayrı SVG component "WorldMap/Interactive" — aktif ülkeler ayrı layer grubu. ▸ Metrik item component: "GlobalMetric" — büyük rakam (white, 48px), label (teal-200, 14px). ▸ Badge component: "LocalBadge" — teal-800 bg, teal-200 text. ▸ Bölüm padding: 96px top/bottom.</div>`}
+  ]
+},
+{
+  n:"08",name:"Başarı Hikayeleri",color:"#633806",tc:"#FAEEDA",tag:"Kanıt",tagCls:"t-warn",
+  fields:[
+    {l:"Bölüm amacı",v:`Somut problem → çözüm → ölçülebilir sonuç döngüsünü göstermek. Satın alma sürecindeki "proof" aşamasını tamamlamak. CFO, Procurement ve C-Level için ROI kanıtı sunmak.`},
+    {l:"Hedef persona",v:`<span class="tag t-neu">CFO / Finansal Karar Verici</span><span class="tag t-neu">Procurement</span><span class="tag t-neu">Ticari Direktör</span> — ROI kanıtı arayan, onay verecek profil.`},
+    {l:"Üst etiket",v:`<div class="copy"><span style="font-size:12px">Gerçek operasyonlar, ölçülebilir sonuçlar</span></div>`},
+    {l:"Başlık (H2)",v:`<div class="copy"><span class="copy-h">Sözümüze değil,<br>müşterilerimizin sonuçlarına bakın.</span></div><div class="copy-sub">H2 · 40px · Bold · Self-deprecating ikna mekanizması — "biz değil, onlar söylüyor" çerçevesi güven inşa eder</div>`},
+    {l:"İçerik",v:`<b>2 featured vaka kartı (yan yana) + altta alıntı bandı:</b><div class="grid2" style="margin-top:6px"><div class="card-s"><b>Vaka 1 — Featured (Büyük Kart)</b><br>[Önde gelen FMCG şirketi] logosu<br>Sektör: İçecek/FMCG · Ülke: Türkiye<br><br>Problem: 1.200 kişilik saha ekibinin ziyaret verisi günler sonra merkeze ulaşıyordu.<br><br>Sonuçlar:<br>• Ziyaret tamamlanma: <b>%67 → %94</b><br>• Sipariş işlem süresi: <b>−62%</b><br>• Yıllık operasyon tasarrufu: <b>₺8.4M</b><br><br>CTA: "Vakayı İncele →" + "PDF İndir"</div><div class="card-s"><b>Vaka 2 — Featured (Büyük Kart)</b><br>[Bölgesel distribütör ağı] logosu<br>Sektör: FMCG Dağıtım · 3 Ülke<br><br>Problem: 47 distribütörden gelen stok verisi tutarsız, 2 haftalık gecikmeyle raporlanıyordu.<br><br>Sonuçlar:<br>• Stok doğruluk oranı: <b>%91</b><br>• Veri gecikmesi: <b>Sıfıra indi</b><br>• Kanal büyümesi: <b>+%23</b><br><br>CTA: "Vakayı İncele →" + "PDF İndir"</div></div><div class="card-s" style="margin-top:7px"><b>Alıntı bandı (Referans):</b><br>"DBHSoft devreye girdikten sonra saha ziyaret tamamlanma oranımız %94'e çıktı. Artık neyin işe yaradığını, neyin yaramadığını gerçek zamanlı görüyoruz."<br><br>— [Ad Soyad] · [Ticari Direktör / COO] · [Şirket adı] · [Fotoğraf]</div><div class="copy-sub" style="margin-top:5px">Her vakada: logo + ölçülebilir KPI (min 3 adet) + indirilebilir PDF. Alıntı: gerçek isim + unvan + fotoğraf — anonimlik yok.</div>`},
+    {l:"CTA",v:`<div class="cta-row"><span class="cta-p">Tüm Başarı Hikayelerini İncele →</span><span class="cta-s">Sektörünüze Göre Filtrele</span></div>`},
+    {l:"Görsel tipi",v:`<div class="note note-vis">Açık krem/amber ton (#FBF8F3) arka plan — amber sıcaklık hissi verir, güveni destekler. Featured kart: beyaz, 1px border, 16px radius, müşteri logosu sol üstte 32px yükseklik. KPI rakamları büyük ve bold (amber 600 rengi). Alıntı bloğu: serif font, büyük tırnak işareti dekoratif (soluk amber, arka planda).</div>`},
+    {l:"UX notları",v:`<div class="note note-ux">⚑ PDF indirme CTA'sı lead gen için form kapısı olabilir (email karşılığı). "Sektöre Göre Filtrele" interaktif olursa JS ile kart filtreleme — 5'ten fazla vaka varsa mantıklı. Mobil: kartlar tek kolon, alıntı tam genişlik.</div>`},
+    {l:"Figma notları",v:`<div class="note note-fig">▸ CaseStudyCard component: "CaseCard/Featured" — logo slot, 3×KPI slot, CTA slot. ▸ KPI değer text style: "Metric/Case" — 32px / Bold / Amber 600. ▸ Alıntı component: "Testimonial/Full" — serif font, tırnak dekoratif element, avatar circle. ▸ Bölüm arka plan: #FBF8F3 (solid). ▸ Bölüm padding: 80px top/bottom.</div>`}
+  ]
+},
+{
+  n:"09",name:"Demo CTA",color:"#3C3489",tc:"#CECBF6",tag:"Dönüşüm",tagCls:"t-info",
+  fields:[
+    {l:"Bölüm amacı",v:`Sayfanın final dönüşüm noktası. Tüm içeriği tüketmiş ziyaretçiyi aksiyona geçirmek. Birden fazla aksiyon seçeneği sunarak farklı karar aşamalarındaki ziyaretçileri karşılamak.`},
+    {l:"Hedef persona",v:`<span class="tag t-neu">Tüm persona</span> — bu noktaya gelen her profil için farklı giriş kapısı.`},
+    {l:"Üst etiket",v:`<div class="copy"><span style="font-size:12px">Bir adım uzaktasınız</span></div>`},
+    {l:"Başlık (H2)",v:`<div class="copy"><span class="copy-h">30 dakikada operasyonunuzun<br>nasıl değişeceğini görün.</span></div><div class="copy-sub">H2 · 44px · Bold · "30 dakika" somut zaman vaat eder · "Değişeceğini" — gelecek zaman, sonuç odaklı</div>`},
+    {l:"Alt başlık",v:`<div class="copy">Uzun toplantılar yok. Satış baskısı yok. Kendi operasyonunuzun verileriyle, size özel hazırlanmış bir demo.</div><div class="copy-sub">Sürtünme azaltma: "satış baskısı yok" itirazı önceden bertaraf eder</div>`},
+    {l:"İçerik",v:`<b>İki seçenek yan yana:</b><div class="grid2" style="margin-top:6px"><div class="card-s"><b>Demo İste</b> (Beyaz kart, sol)<br><br>Form alanları (5 maks):<br>1. Şirketiniz (text)<br>2. Ad Soyad (text)<br>3. Kurumsal e-posta (email)<br>4. Unvanınız (text)<br>5. En öncelikli operasyon (dropdown: 7 seçenek)<br><br>Submit butonu: "Demo Talep Gönder →"<br><br>Formun üstünde: "Kredi kartı yok · Yükümlülük yok"<br>Formun altında: "Genellikle 24 saat içinde dönüş yapıyoruz."<br><br>Submit sonrası: "Teşekkürler — [Ad], [Şirket] için en uygun demo gündemini hazırlıyoruz. En geç yarın bir uzmanımız sizinle iletişime geçecek."</div><div class="card-s"><b>Kendi Başına Keşfet</b> (Aksanlı kart, sağ)<br><br>Başlık: "Hemen platforma girin"<br>Açıklama: Hesap oluşturmadan, form doldurmadan X-Mobility'yi 15 dakikada keşfedin. Guided tour ile kendi hızınızda ilerleyin.<br><br>CTA: "Platforma Hemen Gir →" (büyük, dolgu)<br><br>Alt metin: "Kayıt gerekmez · Demo verisiyle çalışır · 15 dakika"<br><br>3 madde liste: "✓ Saha satış dashboardı · ✓ Distribütör paneli · ✓ Analitik ekranı"</div></div>`},
+    {l:"CTA",v:`<div class="cta-row"><span class="cta-p">Demo Talep Gönder →</span><span class="cta-s">Platforma Hemen Gir →</span></div><div class="copy-sub" style="margin-top:4px">Compliance satırı bölüm altında: "ISO 27001 · SOC 2 · GDPR · Verileriniz Türkiye'de saklanır"</div>`},
+    {l:"Görsel tipi",v:`<div class="note note-vis">Koyu lacivert/mor arka plan (#1A1650 önerilen) — sayfa sonunda güçlü görsel kapanış. Sol kart: beyaz, yüksek kontrast form. Sağ kart: yarı saydam beyaz veya marka teal — "alternatif yol" hissi. Bölüm tam genişlik. Arka planda çok hafif geometrik desen (grid dots veya line pattern) — flat, abartısız.</div>`},
+    {l:"UX notları",v:`<div class="note note-ux">⚑ "En öncelikli operasyon" dropdown'u hem CRM qualification hem de kişiselleştirilmiş demo gündemine zemin hazırlar. Form submit = ayrı /tesekkurler URL'i (conversion tracking için). Sağ kart "Platforma Gir" CTA sticky nav'daki demo butonu ile paralel — aynı URL. Mobil: formlar tek kolon, "Keşfet" seçeneği önce gelir.</div>`},
+    {l:"Figma notları",v:`<div class="note note-fig">▸ Demo form component: "DemoForm" — 5 input slot + submit. Input height: 44px. ▸ Form kart: beyaz bg, 1px border, 20px radius, 32px padding. ▸ "Keşfet" kart: "ExploreCard" component — yarı saydam overlay varyantı. ▸ Submit buton: "Button/SubmitDemo" — full-width, 48px height, marka rengi. ▸ Compliance satırı: "ComplianceBar" component — icon + text, 12px, tertiary renk. ▸ Section padding: 96px top/bottom. ▸ Arka plan: solid #1A1650 — gradient yok.</div>`}
+  ]
+}
+];
+
+function buildTOC(){
+  const toc=document.getElementById('toc');
+  S.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.className='toc-btn';
+    b.textContent=s.n+' '+s.name;
+    b.onclick=()=>{
+      document.querySelectorAll('.section-card')[i].scrollIntoView({behavior:'smooth',block:'start'});
+    };
+    toc.appendChild(b);
+  });
+}
+
+function buildSections(){
+  const doc=document.getElementById('sections');
+  S.forEach((s,i)=>{
+    const wrap=document.createElement('div');
+    wrap.className='section-card';
+    wrap.id='sec'+i;
+
+    const hdr=document.createElement('div');
+    hdr.className='section-header';
+    hdr.innerHTML=`
+      <div class="sec-index" style="background:${s.color};color:${s.tc}">${s.n}</div>
+      <span class="sec-name">${s.name}</span>
+      <span class="tag sec-tag ${s.tagCls}">${s.tag}</span>
+      <span class="chevron">&#8964;</span>
+    `;
+
+    const bodyWrap=document.createElement('div');
+    bodyWrap.className='section-body-wrap';
+    const grid=document.createElement('div');
+    grid.className='section-body';
+    grid.style.cssText='display:grid;grid-template-columns:130px 1fr';
+
+    s.fields.forEach(f=>{
+      const lbl=document.createElement('div');
+      lbl.className='field-label';
+      lbl.textContent=f.l;
+      const val=document.createElement('div');
+      val.className='field-value';
+      val.innerHTML=f.v;
+      grid.appendChild(lbl);
+      grid.appendChild(val);
+    });
+
+    bodyWrap.appendChild(grid);
+    wrap.appendChild(hdr);
+    wrap.appendChild(bodyWrap);
+    doc.appendChild(wrap);
+
+    hdr.addEventListener('click',()=>{
+      const open=!bodyWrap.style.display||bodyWrap.style.display==='block'||bodyWrap.style.display==='';
+      bodyWrap.style.display=open?'none':'block';
+      hdr.querySelector('.chevron').style.transform=open?'rotate(-90deg)':'rotate(0deg)';
+    });
+  });
+}
+
+buildTOC();
+buildSections();
+</script>
